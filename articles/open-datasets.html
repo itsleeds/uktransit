@@ -65,90 +65,106 @@
     
     
 <blockquote>
-<p><em>Placeholder vignette — demonstrates importing real, pinned
-open-licence datasets published via <code>uktransit</code> GitHub
-Releases (<code>data-2026-12-01</code>) alongside live API
-equivalents.</em></p>
+<p>Placeholder vignette: code chunks and plots below are unevaluated
+placeholders demonstrating how to import and visualise real UK
+open-licence datasets directly from official endpoints, with optional
+pinned snapshots on GitHub Releases.</p>
 </blockquote>
 <div class="section level2">
-<h2 id="pinned-open-sample-datasets-data-2026-12-01">Pinned Open Sample Datasets (<code>data-2026-12-01</code>)<a class="anchor" aria-label="anchor" href="#pinned-open-sample-datasets-data-2026-12-01"></a>
+<h2 id="direct-upstream-endpoints">Direct Upstream Endpoints<a class="anchor" aria-label="anchor" href="#direct-upstream-endpoints"></a>
 </h2>
-<p>To keep the Git repository lightweight while providing reproducible
-real-world examples, open-licence (OGL v3 / OpenDataNI) snapshots are
-published on GitHub Releases:</p>
+<p>Each example below links to the live external dataset hosted outside
+GitHub:</p>
 <ul>
-<li>
-<strong>Release:</strong> <a href="https://github.com/itsleeds/uktransit/releases/tag/data-2026-12-01" class="external-link uri">https://github.com/itsleeds/uktransit/releases/tag/data-2026-12-01</a>
+<li>NaPTAN West Yorkshire (ATCO 450) CSV on DfT NaPTAN API v1: <a href="https://naptan.api.dft.gov.uk/v1/access-nodes?atcoAreaCodes=450&amp;dataFormat=csv" class="external-link uri">https://naptan.api.dft.gov.uk/v1/access-nodes?atcoAreaCodes=450&amp;dataFormat=csv</a>
 </li>
-<li>
-<code>naptan_450_2026-12-01.csv</code> — NaPTAN West Yorkshire (ATCO
-<code>450</code>, 16,642 stops, ~4.4 MB)</li>
-<li>
-<code>noc_2026-12-01.xml</code> — Traveline NOC complete database (8
-tables, ~6.1 MB)</li>
-<li>
-<code>2026-12-01_nir-and-enterprise-10-sept-26.zip</code> — NI
-Railways &amp; Enterprise TransXChange 2.4 (~0.11 MB)</li>
-<li>
-<code>bods_disruptions_2026-12-01.zip</code> — BODS SIRI-SX live
-disruptions snapshot (~0.24 MB)</li>
+<li>Traveline National Operator Codes (NOC) XML on Traveline Data: <a href="https://www.travelinedata.org.uk/noc/api/1.0/nocrecords.xml" class="external-link uri">https://www.travelinedata.org.uk/noc/api/1.0/nocrecords.xml</a>
+</li>
+<li>Northern Ireland Translink catalogue on OpenDataNI CKAN API: <a href="https://admin.opendatani.gov.uk/api/3/action/package_search?q=organization:translink&amp;rows=50" class="external-link uri">https://admin.opendatani.gov.uk/api/3/action/package_search?q=organization:translink&amp;rows=50</a>
+</li>
+<li>BODS public bulk timetables (GTFS): <a href="https://data.bus-data.dft.gov.uk/timetable/download/gtfs-file/all/" class="external-link uri">https://data.bus-data.dft.gov.uk/timetable/download/gtfs-file/all/</a>
+</li>
+<li>BODS public bulk timetables (TransXChange): <a href="https://data.bus-data.dft.gov.uk/timetable/download/bulk_archive" class="external-link uri">https://data.bus-data.dft.gov.uk/timetable/download/bulk_archive</a>
+</li>
+<li>BODS public bulk fares (NeTEx): <a href="https://data.bus-data.dft.gov.uk/fares/download/bulk_archive" class="external-link uri">https://data.bus-data.dft.gov.uk/fares/download/bulk_archive</a>
+</li>
+<li>BODS public bulk disruptions (SIRI-SX): <a href="https://data.bus-data.dft.gov.uk/disruptions/download/bulk_archive" class="external-link uri">https://data.bus-data.dft.gov.uk/disruptions/download/bulk_archive</a>
+</li>
 </ul>
-<div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">release_base</span> <span class="op">&lt;-</span> <span class="st">"https://github.com/itsleeds/uktransit/releases/download/data-2026-12-01"</span></span></code></pre></div>
+<p>For reproducible offline snapshots from 2026-12-01, matching files
+are also archived at <a href="https://github.com/itsleeds/uktransit/releases/tag/data-2026-12-01" class="external-link uri">https://github.com/itsleeds/uktransit/releases/tag/data-2026-12-01</a>.</p>
 </div>
 <div class="section level2">
 <h2 id="example-1-naptan-stops-west-yorkshire-atco-450">Example 1: NaPTAN Stops (West Yorkshire, ATCO 450)<a class="anchor" aria-label="anchor" href="#example-1-naptan-stops-west-yorkshire-atco-450"></a>
 </h2>
-<div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
+<p>Download stops directly from the DfT NaPTAN v1 API (<a href="https://naptan.api.dft.gov.uk/v1/access-nodes?atcoAreaCodes=450&amp;dataFormat=csv" class="external-link uri">https://naptan.api.dft.gov.uk/v1/access-nodes?atcoAreaCodes=450&amp;dataFormat=csv</a>)
+and inspect stop types and locations:</p>
+<div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/itsleeds/uktransit" class="external-link">uktransit</a></span><span class="op">)</span></span>
 <span></span>
-<span><span class="co"># Live download via DfT NaPTAN v1 API:</span></span>
-<span><span class="co"># naptan_file &lt;- uk_naptan_download(atco_area_codes = "450", format = "csv")</span></span>
-<span></span>
-<span><span class="co"># Or pinned release snapshot:</span></span>
-<span><span class="va">naptan_file</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/file.path.html" class="external-link">file.path</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/tempfile.html" class="external-link">tempdir</a></span><span class="op">(</span><span class="op">)</span>, <span class="st">"naptan_450_2026-12-01.csv"</span><span class="op">)</span></span>
-<span><span class="fu">utils</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/r/utils/download.file.html" class="external-link">download.file</a></span><span class="op">(</span></span>
-<span>  <span class="fu"><a href="https://rdrr.io/r/base/file.path.html" class="external-link">file.path</a></span><span class="op">(</span><span class="va">release_base</span>, <span class="st">"naptan_450_2026-12-01.csv"</span><span class="op">)</span>,</span>
-<span>  <span class="va">naptan_file</span>,</span>
-<span>  mode <span class="op">=</span> <span class="st">"wb"</span></span>
-<span><span class="op">)</span></span>
-<span></span>
+<span><span class="va">naptan_file</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/uk_naptan_download.html">uk_naptan_download</a></span><span class="op">(</span>atco_area_codes <span class="op">=</span> <span class="st">"450"</span>, format <span class="op">=</span> <span class="st">"csv"</span><span class="op">)</span></span>
 <span><span class="va">stops</span> <span class="op">&lt;-</span> <span class="fu">readr</span><span class="fu">::</span><span class="fu"><a href="https://readr.tidyverse.org/reference/read_delim.html" class="external-link">read_csv</a></span><span class="op">(</span><span class="va">naptan_file</span>, show_col_types <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/nrow.html" class="external-link">nrow</a></span><span class="op">(</span><span class="va">stops</span><span class="op">)</span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/base/table.html" class="external-link">table</a></span><span class="op">(</span><span class="va">stops</span><span class="op">$</span><span class="va">StopType</span><span class="op">)</span></span></code></pre></div>
+<span></span>
+<span><span class="co"># Visualisation placeholder: stop counts by StopType</span></span>
+<span><span class="va">stop_counts</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/sort.html" class="external-link">sort</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/table.html" class="external-link">table</a></span><span class="op">(</span><span class="va">stops</span><span class="op">$</span><span class="va">StopType</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/graphics/par.html" class="external-link">par</a></span><span class="op">(</span>mar <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">5</span>, <span class="fl">6</span>, <span class="fl">3</span>, <span class="fl">2</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/graphics/barplot.html" class="external-link">barplot</a></span><span class="op">(</span></span>
+<span>  <span class="va">stop_counts</span>,</span>
+<span>  horiz <span class="op">=</span> <span class="cn">TRUE</span>,</span>
+<span>  las <span class="op">=</span> <span class="fl">1</span>,</span>
+<span>  col <span class="op">=</span> <span class="st">"#1f77b4"</span>,</span>
+<span>  xlab <span class="op">=</span> <span class="st">"Number of stops"</span>,</span>
+<span>  main <span class="op">=</span> <span class="st">"NaPTAN Stops by Type (West Yorkshire, ATCO 450)"</span></span>
+<span><span class="op">)</span></span>
+<span></span>
+<span><span class="co"># Visualisation placeholder: geographic map of stop locations</span></span>
+<span><span class="va">ok</span> <span class="op">&lt;-</span> <span class="op">!</span><span class="fu"><a href="https://rdrr.io/r/base/NA.html" class="external-link">is.na</a></span><span class="op">(</span><span class="va">stops</span><span class="op">$</span><span class="va">Longitude</span><span class="op">)</span> <span class="op">&amp;</span> <span class="op">!</span><span class="fu"><a href="https://rdrr.io/r/base/NA.html" class="external-link">is.na</a></span><span class="op">(</span><span class="va">stops</span><span class="op">$</span><span class="va">Latitude</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span></span>
+<span>  <span class="va">stops</span><span class="op">$</span><span class="va">Longitude</span><span class="op">[</span><span class="va">ok</span><span class="op">]</span>,</span>
+<span>  <span class="va">stops</span><span class="op">$</span><span class="va">Latitude</span><span class="op">[</span><span class="va">ok</span><span class="op">]</span>,</span>
+<span>  pch <span class="op">=</span> <span class="st">"."</span>,</span>
+<span>  col <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/ifelse.html" class="external-link">ifelse</a></span><span class="op">(</span><span class="va">stops</span><span class="op">$</span><span class="va">StopType</span><span class="op">[</span><span class="va">ok</span><span class="op">]</span> <span class="op">==</span> <span class="st">"RLY"</span>, <span class="st">"#d62728"</span>, <span class="st">"#1f77b4"</span><span class="op">)</span>,</span>
+<span>  xlab <span class="op">=</span> <span class="st">"Longitude"</span>,</span>
+<span>  ylab <span class="op">=</span> <span class="st">"Latitude"</span>,</span>
+<span>  main <span class="op">=</span> <span class="st">"West Yorkshire NaPTAN Stops (Rail Highlighted in Red)"</span></span>
+<span><span class="op">)</span></span></code></pre></div>
 </div>
 <div class="section level2">
 <h2 id="example-2-traveline-national-operator-codes-noc">Example 2: Traveline National Operator Codes (NOC)<a class="anchor" aria-label="anchor" href="#example-2-traveline-national-operator-codes-noc"></a>
 </h2>
-<div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="co"># Live download:</span></span>
-<span><span class="co"># noc_file &lt;- uk_noc_download()</span></span>
+<p>Download the live XML database from <a href="https://www.travelinedata.org.uk/noc/api/1.0/nocrecords.xml" class="external-link uri">https://www.travelinedata.org.uk/noc/api/1.0/nocrecords.xml</a>
+and summarise its tables:</p>
+<div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">noc_file</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/uk_noc_download.html">uk_noc_download</a></span><span class="op">(</span><span class="op">)</span></span>
+<span><span class="va">noc_summary</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/uk_noc_summary.html">uk_noc_summary</a></span><span class="op">(</span><span class="va">noc_file</span><span class="op">)</span></span>
+<span><span class="va">noc_summary</span><span class="op">$</span><span class="va">generation_date</span></span>
+<span><span class="va">noc_summary</span><span class="op">$</span><span class="va">tables</span></span>
 <span></span>
-<span><span class="co"># Or pinned release snapshot:</span></span>
-<span><span class="va">noc_file</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/file.path.html" class="external-link">file.path</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/tempfile.html" class="external-link">tempdir</a></span><span class="op">(</span><span class="op">)</span>, <span class="st">"noc_2026-12-01.xml"</span><span class="op">)</span></span>
-<span><span class="fu">utils</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/r/utils/download.file.html" class="external-link">download.file</a></span><span class="op">(</span></span>
-<span>  <span class="fu"><a href="https://rdrr.io/r/base/file.path.html" class="external-link">file.path</a></span><span class="op">(</span><span class="va">release_base</span>, <span class="st">"noc_2026-12-01.xml"</span><span class="op">)</span>,</span>
-<span>  <span class="va">noc_file</span>,</span>
-<span>  mode <span class="op">=</span> <span class="st">"wb"</span></span>
-<span><span class="op">)</span></span>
-<span></span>
-<span><span class="fu"><a href="../reference/uk_noc_summary.html">uk_noc_summary</a></span><span class="op">(</span><span class="va">noc_file</span><span class="op">)</span></span></code></pre></div>
+<span><span class="co"># Visualisation placeholder: record counts per NOC XML table</span></span>
+<span><span class="va">tbl</span> <span class="op">&lt;-</span> <span class="va">noc_summary</span><span class="op">$</span><span class="va">tables</span><span class="op">[</span><span class="fu"><a href="https://rdrr.io/r/base/order.html" class="external-link">order</a></span><span class="op">(</span><span class="va">noc_summary</span><span class="op">$</span><span class="va">tables</span><span class="op">$</span><span class="va">records</span><span class="op">)</span>, <span class="op">]</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/graphics/par.html" class="external-link">par</a></span><span class="op">(</span>mar <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">5</span>, <span class="fl">11</span>, <span class="fl">3</span>, <span class="fl">2</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/graphics/barplot.html" class="external-link">barplot</a></span><span class="op">(</span></span>
+<span>  <span class="va">tbl</span><span class="op">$</span><span class="va">records</span>,</span>
+<span>  names.arg <span class="op">=</span> <span class="va">tbl</span><span class="op">$</span><span class="va">table</span>,</span>
+<span>  horiz <span class="op">=</span> <span class="cn">TRUE</span>,</span>
+<span>  las <span class="op">=</span> <span class="fl">1</span>,</span>
+<span>  col <span class="op">=</span> <span class="st">"#ff7f0e"</span>,</span>
+<span>  xlab <span class="op">=</span> <span class="st">"Record count"</span>,</span>
+<span>  main <span class="op">=</span> <span class="st">"Traveline NOC XML Table Sizes"</span></span>
+<span><span class="op">)</span></span></code></pre></div>
 </div>
 <div class="section level2">
-<h2 id="example-3-ni-railways-transxchange-2-4---gtfs">Example 3: NI Railways TransXChange 2.4 -&gt; GTFS<a class="anchor" aria-label="anchor" href="#example-3-ni-railways-transxchange-2-4---gtfs"></a>
+<h2 id="example-3-northern-ireland-railways-transxchange-2-4-to-gtfs">Example 3: Northern Ireland Railways TransXChange 2.4 to GTFS<a class="anchor" aria-label="anchor" href="#example-3-northern-ireland-railways-transxchange-2-4-to-gtfs"></a>
 </h2>
-<div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="co"># Live download (dynamically resolved via OpenDataNI CKAN API):</span></span>
-<span><span class="co"># ni_zip &lt;- uk_ni_download_timetables(feeds = "rail")[["rail"]]</span></span>
+<p>Query the OpenDataNI CKAN API (<a href="https://admin.opendatani.gov.uk/api/3/action/package_search?q=organization:translink&amp;rows=50" class="external-link uri">https://admin.opendatani.gov.uk/api/3/action/package_search?q=organization:translink&amp;rows=50</a>)
+to resolve the current TransXChange ZIP URL dynamically, then optionally
+convert to GTFS with <code>UK2GTFS</code>:</p>
+<div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">ni_zips</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/uk_ni_list_resources.html">uk_ni_list_resources</a></span><span class="op">(</span>format_filter <span class="op">=</span> <span class="st">"ZIP"</span><span class="op">)</span></span>
+<span><span class="va">ni_zips</span><span class="op">[</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"dataset_slug"</span>, <span class="st">"resource_name"</span>, <span class="st">"metadata_modified"</span><span class="op">)</span><span class="op">]</span></span>
 <span></span>
-<span><span class="co"># Or pinned release snapshot:</span></span>
-<span><span class="va">ni_zip</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/file.path.html" class="external-link">file.path</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/tempfile.html" class="external-link">tempdir</a></span><span class="op">(</span><span class="op">)</span>, <span class="st">"2026-12-01_nir-and-enterprise-10-sept-26.zip"</span><span class="op">)</span></span>
-<span><span class="fu">utils</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/r/utils/download.file.html" class="external-link">download.file</a></span><span class="op">(</span></span>
-<span>  <span class="fu"><a href="https://rdrr.io/r/base/file.path.html" class="external-link">file.path</a></span><span class="op">(</span><span class="va">release_base</span>, <span class="st">"2026-12-01_nir-and-enterprise-10-sept-26.zip"</span><span class="op">)</span>,</span>
-<span>  <span class="va">ni_zip</span>,</span>
-<span>  mode <span class="op">=</span> <span class="st">"wb"</span></span>
-<span><span class="op">)</span></span>
-<span></span>
+<span><span class="va">ni_zip</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/uk_ni_download_timetables.html">uk_ni_download_timetables</a></span><span class="op">(</span>feeds <span class="op">=</span> <span class="st">"rail"</span><span class="op">)</span><span class="op">[[</span><span class="st">"rail"</span><span class="op">]</span><span class="op">]</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/utils/unzip.html" class="external-link">unzip</a></span><span class="op">(</span><span class="va">ni_zip</span>, list <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
 <span></span>
 <span><span class="kw">if</span> <span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/ns-load.html" class="external-link">requireNamespace</a></span><span class="op">(</span><span class="st">"UK2GTFS"</span>, quietly <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span><span class="op">)</span> <span class="op">{</span></span>
@@ -157,23 +173,49 @@ disruptions snapshot (~0.24 MB)</li>
 <span>    stop_locations <span class="op">=</span> <span class="st">"txc"</span>,</span>
 <span>    naptan <span class="op">=</span> <span class="cn">NULL</span></span>
 <span>  <span class="op">)</span></span>
-<span>  <span class="va">gtfs</span><span class="op">$</span><span class="va">routes</span></span>
+<span></span>
+<span>  <span class="co"># Visualisation placeholder: NI Railways station coordinates</span></span>
+<span>  <span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span></span>
+<span>    <span class="va">gtfs</span><span class="op">$</span><span class="va">stops</span><span class="op">$</span><span class="va">stop_lon</span>,</span>
+<span>    <span class="va">gtfs</span><span class="op">$</span><span class="va">stops</span><span class="op">$</span><span class="va">stop_lat</span>,</span>
+<span>    pch <span class="op">=</span> <span class="fl">19</span>,</span>
+<span>    cex <span class="op">=</span> <span class="fl">0.7</span>,</span>
+<span>    col <span class="op">=</span> <span class="st">"#9467bd"</span>,</span>
+<span>    xlab <span class="op">=</span> <span class="st">"Longitude"</span>,</span>
+<span>    ylab <span class="op">=</span> <span class="st">"Latitude"</span>,</span>
+<span>    main <span class="op">=</span> <span class="st">"Northern Ireland Railways and Enterprise Stops (GTFS)"</span></span>
+<span>  <span class="op">)</span></span>
 <span><span class="op">}</span></span></code></pre></div>
 </div>
 <div class="section level2">
-<h2 id="example-4-bods-public-bulk-archives-timetables-fares-disruptions">Example 4: BODS Public Bulk Archives (Timetables, Fares &amp;
-Disruptions)<a class="anchor" aria-label="anchor" href="#example-4-bods-public-bulk-archives-timetables-fares-disruptions"></a>
+<h2 id="example-4-bods-public-bulk-archives-timetables-fares-and-disruptions">Example 4: BODS Public Bulk Archives (Timetables, Fares, and
+Disruptions)<a class="anchor" aria-label="anchor" href="#example-4-bods-public-bulk-archives-timetables-fares-and-disruptions"></a>
 </h2>
-<p>BODS publishes 6 unauthenticated bulk ZIP archives. Note that
-<code>timetables_txc</code> (~2.3 GB) and <code>fares</code> (~2.3 GB,
-NeTEx XML) are large daily archives—always inspect
-<code><a href="../reference/uk_bods_bulk_info.html">uk_bods_bulk_info()</a></code> first:</p>
-<div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="../reference/uk_bods_bulk_info.html">uk_bods_bulk_info</a></span><span class="op">(</span><span class="op">)</span></span>
+<p>BODS publishes six unauthenticated bulk ZIP archives at <a href="https://data.bus-data.dft.gov.uk/" class="external-link uri">https://data.bus-data.dft.gov.uk/</a>. Because
+<code>timetables_txc</code> (around 2.3 GB) and <code>fares</code>
+(around 2.3 GB, NeTEx XML) are large daily archives, inspect metadata
+via <code>HEAD</code> requests before downloading:</p>
+<div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">bods_meta</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/uk_bods_bulk_info.html">uk_bods_bulk_info</a></span><span class="op">(</span><span class="op">)</span></span>
+<span><span class="va">bods_meta</span><span class="op">[</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"feed"</span>, <span class="st">"status"</span>, <span class="st">"size_mb"</span>, <span class="st">"last_modified"</span><span class="op">)</span><span class="op">]</span></span>
 <span></span>
-<span><span class="co"># Small example: BODS SIRI-SX disruptions (~0.24 MB zipped -&gt; ~4.7 MB XML)</span></span>
+<span><span class="co"># Download the lightweight SIRI-SX disruptions snapshot (around 0.24 MB zipped)</span></span>
 <span><span class="va">disruptions_zip</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/uk_bods_download_bulk.html">uk_bods_download_bulk</a></span><span class="op">(</span><span class="st">"disruptions"</span><span class="op">)</span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/utils/unzip.html" class="external-link">unzip</a></span><span class="op">(</span><span class="va">disruptions_zip</span>, list <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></code></pre></div>
+<span><span class="fu"><a href="https://rdrr.io/r/utils/unzip.html" class="external-link">unzip</a></span><span class="op">(</span><span class="va">disruptions_zip</span>, list <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
+<span></span>
+<span><span class="co"># Visualisation placeholder: compare BODS bulk archive sizes (log scale)</span></span>
+<span><span class="va">known</span> <span class="op">&lt;-</span> <span class="va">bods_meta</span><span class="op">[</span><span class="op">!</span><span class="fu"><a href="https://rdrr.io/r/base/NA.html" class="external-link">is.na</a></span><span class="op">(</span><span class="va">bods_meta</span><span class="op">$</span><span class="va">size_mb</span><span class="op">)</span>, <span class="op">]</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/graphics/par.html" class="external-link">par</a></span><span class="op">(</span>mar <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">5</span>, <span class="fl">9</span>, <span class="fl">3</span>, <span class="fl">2</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/graphics/barplot.html" class="external-link">barplot</a></span><span class="op">(</span></span>
+<span>  <span class="va">known</span><span class="op">$</span><span class="va">size_mb</span>,</span>
+<span>  names.arg <span class="op">=</span> <span class="va">known</span><span class="op">$</span><span class="va">feed</span>,</span>
+<span>  horiz <span class="op">=</span> <span class="cn">TRUE</span>,</span>
+<span>  las <span class="op">=</span> <span class="fl">1</span>,</span>
+<span>  log <span class="op">=</span> <span class="st">"x"</span>,</span>
+<span>  col <span class="op">=</span> <span class="st">"#2ca02c"</span>,</span>
+<span>  xlab <span class="op">=</span> <span class="st">"Archive size in MB (log scale)"</span>,</span>
+<span>  main <span class="op">=</span> <span class="st">"BODS Public Bulk Archive Sizes"</span></span>
+<span><span class="op">)</span></span></code></pre></div>
 </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
     </nav></aside>

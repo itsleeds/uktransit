@@ -3,7 +3,6 @@
 .RData
 .Ruserdata
 *.Rproj
-_pkgdown.yml
 docs/
 inst/doc/
 *.tar.gz

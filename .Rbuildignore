@@ -4,3 +4,5 @@
 ^data-raw$
 ^spikes$
 ^\.github$
+^_pkgdown\.yml$
+^docs$

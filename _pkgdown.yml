@@ -1,0 +1,27 @@
+url: https://itsleeds.github.io/uktransit/
+template:
+  bootstrap: 5
+
+home:
+  title: uktransit — Programmatic Access to UK Public Transport Datasets
+  description: Download and archive UK public transport timetable, stop, operator, fare, and disruption datasets (SCRAPE project).
+
+reference:
+  - title: Open Reference & Timetable Feeds (No Auth)
+    contents:
+      - uk_naptan_download
+      - uk_noc_download
+      - uk_noc_summary
+      - uk_ni_list_resources
+      - uk_ni_download_timetables
+  - title: Bus Open Data Service (BODS)
+    contents:
+      - uk_bods_bulk_info
+      - uk_bods_download_bulk
+      - uk_bods_api_get
+  - title: Authenticated Feeds (TNDS & National Rail)
+    contents:
+      - uk_tnds_list
+      - uk_tnds_download
+      - uk_rail_authenticate
+      - uk_rail_download

@@ -5,9 +5,9 @@ timetable, stop, operator, fare, and disruption datasets as part of the
 SCRAPE (Systematic Collection and Research of APIs for Public Evidence)
 project.
 
-> Placeholder vignette: code chunks and visualisations below are
-> unevaluated placeholders illustrating the core `uktransit` workflow
-> against live UK open data endpoints.
+> Placeholder vignette: open-data examples below run against live UK
+> endpoints; authenticated examples (TNDS and National Rail) are shown
+> as unevaluated code.
 
 ## Official Data Endpoints
 
@@ -51,33 +51,78 @@ Several major UK transport feeds require no API key or login:
 
 library(uktransit)
 
+release_base <- "https://github.com/itsleeds/uktransit/releases/download/data-2026-12-01"
+fetch_or_release <- function(expr, asset) {
+  tryCatch(expr, error = function(e) {
+    dest <- file.path(tempdir(), asset)
+    utils::download.file(file.path(release_base, asset), dest, mode = "wb", quiet = TRUE)
+    dest
+  })
+}
+
 # 1. NaPTAN bus and rail stop locations (filter by ATCO area code, e.g. 450 for West Yorkshire)
-naptan_path <- uk_naptan_download(atco_area_codes = "450", format = "csv")
+naptan_path <- fetch_or_release(
+  uk_naptan_download(atco_area_codes = "450", format = "csv"),
+  "naptan_450_2026-12-01.csv"
+)
 stops <- readr::read_csv(naptan_path, show_col_types = FALSE)
 head(stops[, c("ATCOCode", "CommonName", "Longitude", "Latitude", "StopType")])
+#> # A tibble: 6 × 5
+#>   ATCOCode  CommonName      Longitude Latitude StopType
+#>   <chr>     <chr>               <dbl>    <dbl> <chr>   
+#> 1 450010001 Helston Road        -1.56     53.8 BCT     
+#> 2 450010002 Padstow Gardens     -1.56     53.7 BCT     
+#> 3 450010003 Helston Walk        -1.56     53.7 BCT     
+#> 4 450010004 Bodmin Crescent     -1.55     53.7 BCT     
+#> 5 450010005 Bodmin Road         -1.56     53.8 BCT     
+#> 6 450010006 Bodmin Road         -1.56     53.8 BCT
 
 # 2. Traveline National Operator Codes (NOC) complete XML
-noc_path <- uk_noc_download()
+noc_path <- fetch_or_release(uk_noc_download(), "noc_2026-12-01.xml")
 noc_info <- uk_noc_summary(noc_path)
 noc_info$tables
+#>                 table records
+#> 1           DataOwner       1
+#> 2              Groups      93
+#> 3             Licence    2054
+#> 4 ManagementDivisions    3063
+#> 5            NOCTable    3286
+#> 6            NOCLines    3546
+#> 7           Operators    3137
+#> 8          PublicName    3243
 
 # 3. Northern Ireland (Translink / OpenDataNI) timetables via CKAN
-uk_ni_list_resources(format_filter = "ZIP")
-ni_rail_zip <- uk_ni_download_timetables(feeds = "rail")
+ni_res <- tryCatch(uk_ni_list_resources(format_filter = "ZIP"), error = function(e) NULL)
+if (!is.null(ni_res)) head(ni_res[, c("dataset_slug", "resource_name")], 5)
+#>                                                   dataset_slug
+#> 1        ulsterbus-and-goldline-timetable-data-from-08-11-2023
+#> 2 metro-timetable-data-valid-from-18-june-until-31-august-2016
+#> 3                                                nir20160126v2
+#> 4                                   translink-ulsterbus-routes
+#> 5                                   translink-metro-bus-routes
+#>                                         resource_name
+#> 1                                Ulsterbus Timetables
+#> 2                           Metro & Glider timetables
+#> 3                          NIR Rail TransXchange data
+#> 4                          Translink Ulsterbus Routes
+#> 5 Translink Metro Routes - updated 23 September 2025.
 
 # 4. BODS public bulk archive metadata (sizes and Last-Modified before downloading)
 bods_info <- uk_bods_bulk_info()
-bods_info
+bods_info[, c("feed", "status", "size_mb", "last_modified")]
+#>             feed status size_mb                 last_modified
+#> 1           gtfs    200      NA                          <NA>
+#> 2 timetables_txc    200 2320.55 Tue, 01 Dec 2026 00:36:38 GMT
+#> 3          fares    200 2272.86 Tue, 01 Dec 2026 01:05:39 GMT
+#> 4    disruptions    200    0.24 Tue, 01 Dec 2026 16:23:27 GMT
+#> 5     avl_sirivm    200    2.41 Tue, 01 Dec 2026 16:23:59 GMT
+#> 6     avl_gtfsrt    200    1.80 Tue, 01 Dec 2026 16:23:59 GMT
 ```
 
-## 2. Quick Visualisations (Placeholder Outputs)
-
-The snippets below illustrate quick exploratory plots built with base R
-graphics (kept unevaluated as placeholders):
+## 2. Quick Visualisations
 
 ``` r
 
-# Spatial distribution of NaPTAN stops in West Yorkshire (ATCO 450)
 valid_coords <- !is.na(stops$Longitude) & !is.na(stops$Latitude)
 plot(
   stops$Longitude[valid_coords],
@@ -88,20 +133,9 @@ plot(
   ylab = "Latitude",
   main = "NaPTAN Stops in West Yorkshire (ATCO 450)"
 )
-
-# Relative sizes (MB) of unauthenticated BODS bulk archives
-sizes <- bods_info[!is.na(bods_info$size_mb), ]
-par(mar = c(5, 9, 3, 2))
-barplot(
-  sizes$size_mb,
-  names.arg = sizes$feed,
-  horiz = TRUE,
-  las = 1,
-  col = "#2ca02c",
-  xlab = "Archive size (MB)",
-  main = "BODS Public Bulk Archive Sizes"
-)
 ```
+
+![](getting-started_files/figure-html/quick-plots-1.png)
 
 ## 3. Authenticated Datasets (`.Renviron`)
 
@@ -140,6 +174,7 @@ archives can be passed directly to
 ``` r
 
 if (requireNamespace("UK2GTFS", quietly = TRUE)) {
+  ni_rail_zip <- uk_ni_download_timetables(feeds = "rail")
   gtfs <- UK2GTFS::transxchange2gtfs(
     path_in = ni_rail_zip[["rail"]],
     stop_locations = "txc",

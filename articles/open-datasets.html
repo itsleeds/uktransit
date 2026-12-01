@@ -65,10 +65,9 @@
     
     
 <blockquote>
-<p>Placeholder vignette: code chunks and plots below are unevaluated
-placeholders demonstrating how to import and visualise real UK
-open-licence datasets directly from official endpoints, with optional
-pinned snapshots on GitHub Releases.</p>
+<p>Placeholder vignette: examples and plots below are generated live
+from real UK open-licence endpoints and will be expanded as the package
+matures.</p>
 </blockquote>
 <div class="section level2">
 <h2 id="direct-upstream-endpoints">Direct Upstream Endpoints<a class="anchor" aria-label="anchor" href="#direct-upstream-endpoints"></a>
@@ -102,11 +101,23 @@ and inspect stop types and locations:</p>
 <div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/itsleeds/uktransit" class="external-link">uktransit</a></span><span class="op">)</span></span>
 <span></span>
-<span><span class="va">naptan_file</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/uk_naptan_download.html">uk_naptan_download</a></span><span class="op">(</span>atco_area_codes <span class="op">=</span> <span class="st">"450"</span>, format <span class="op">=</span> <span class="st">"csv"</span><span class="op">)</span></span>
+<span><span class="va">release_base</span> <span class="op">&lt;-</span> <span class="st">"https://github.com/itsleeds/uktransit/releases/download/data-2026-12-01"</span></span>
+<span><span class="va">fetch_or_release</span> <span class="op">&lt;-</span> <span class="kw">function</span><span class="op">(</span><span class="va">expr</span>, <span class="va">asset</span><span class="op">)</span> <span class="op">{</span></span>
+<span>  <span class="kw"><a href="https://rdrr.io/r/base/conditions.html" class="external-link">tryCatch</a></span><span class="op">(</span><span class="va">expr</span>, error <span class="op">=</span> <span class="kw">function</span><span class="op">(</span><span class="va">e</span><span class="op">)</span> <span class="op">{</span></span>
+<span>    <span class="va">dest</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/file.path.html" class="external-link">file.path</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/tempfile.html" class="external-link">tempdir</a></span><span class="op">(</span><span class="op">)</span>, <span class="va">asset</span><span class="op">)</span></span>
+<span>    <span class="fu">utils</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/r/utils/download.file.html" class="external-link">download.file</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/file.path.html" class="external-link">file.path</a></span><span class="op">(</span><span class="va">release_base</span>, <span class="va">asset</span><span class="op">)</span>, <span class="va">dest</span>, mode <span class="op">=</span> <span class="st">"wb"</span>, quiet <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
+<span>    <span class="va">dest</span></span>
+<span>  <span class="op">}</span><span class="op">)</span></span>
+<span><span class="op">}</span></span>
+<span></span>
+<span><span class="va">naptan_file</span> <span class="op">&lt;-</span> <span class="fu">fetch_or_release</span><span class="op">(</span></span>
+<span>  <span class="fu"><a href="../reference/uk_naptan_download.html">uk_naptan_download</a></span><span class="op">(</span>atco_area_codes <span class="op">=</span> <span class="st">"450"</span>, format <span class="op">=</span> <span class="st">"csv"</span><span class="op">)</span>,</span>
+<span>  <span class="st">"naptan_450_2026-12-01.csv"</span></span>
+<span><span class="op">)</span></span>
 <span><span class="va">stops</span> <span class="op">&lt;-</span> <span class="fu">readr</span><span class="fu">::</span><span class="fu"><a href="https://readr.tidyverse.org/reference/read_delim.html" class="external-link">read_csv</a></span><span class="op">(</span><span class="va">naptan_file</span>, show_col_types <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/nrow.html" class="external-link">nrow</a></span><span class="op">(</span><span class="va">stops</span><span class="op">)</span></span>
+<span><span class="co">#&gt; [1] 16642</span></span>
 <span></span>
-<span><span class="co"># Visualisation placeholder: stop counts by StopType</span></span>
 <span><span class="va">stop_counts</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/sort.html" class="external-link">sort</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/table.html" class="external-link">table</a></span><span class="op">(</span><span class="va">stops</span><span class="op">$</span><span class="va">StopType</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/graphics/par.html" class="external-link">par</a></span><span class="op">(</span>mar <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">5</span>, <span class="fl">6</span>, <span class="fl">3</span>, <span class="fl">2</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/graphics/barplot.html" class="external-link">barplot</a></span><span class="op">(</span></span>
@@ -116,32 +127,50 @@ and inspect stop types and locations:</p>
 <span>  col <span class="op">=</span> <span class="st">"#1f77b4"</span>,</span>
 <span>  xlab <span class="op">=</span> <span class="st">"Number of stops"</span>,</span>
 <span>  main <span class="op">=</span> <span class="st">"NaPTAN Stops by Type (West Yorkshire, ATCO 450)"</span></span>
-<span><span class="op">)</span></span>
-<span></span>
-<span><span class="co"># Visualisation placeholder: geographic map of stop locations</span></span>
-<span><span class="va">ok</span> <span class="op">&lt;-</span> <span class="op">!</span><span class="fu"><a href="https://rdrr.io/r/base/NA.html" class="external-link">is.na</a></span><span class="op">(</span><span class="va">stops</span><span class="op">$</span><span class="va">Longitude</span><span class="op">)</span> <span class="op">&amp;</span> <span class="op">!</span><span class="fu"><a href="https://rdrr.io/r/base/NA.html" class="external-link">is.na</a></span><span class="op">(</span><span class="va">stops</span><span class="op">$</span><span class="va">Latitude</span><span class="op">)</span></span>
+<span><span class="op">)</span></span></code></pre></div>
+<p><img src="open-datasets_files/figure-html/naptan-stops-1.png" class="r-plt" alt="" width="840"></p>
+<div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">ok</span> <span class="op">&lt;-</span> <span class="op">!</span><span class="fu"><a href="https://rdrr.io/r/base/NA.html" class="external-link">is.na</a></span><span class="op">(</span><span class="va">stops</span><span class="op">$</span><span class="va">Longitude</span><span class="op">)</span> <span class="op">&amp;</span> <span class="op">!</span><span class="fu"><a href="https://rdrr.io/r/base/NA.html" class="external-link">is.na</a></span><span class="op">(</span><span class="va">stops</span><span class="op">$</span><span class="va">Latitude</span><span class="op">)</span></span>
+<span><span class="va">is_rail</span> <span class="op">&lt;-</span> <span class="va">stops</span><span class="op">$</span><span class="va">StopType</span><span class="op">[</span><span class="va">ok</span><span class="op">]</span> <span class="op">==</span> <span class="st">"RLY"</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span></span>
 <span>  <span class="va">stops</span><span class="op">$</span><span class="va">Longitude</span><span class="op">[</span><span class="va">ok</span><span class="op">]</span>,</span>
 <span>  <span class="va">stops</span><span class="op">$</span><span class="va">Latitude</span><span class="op">[</span><span class="va">ok</span><span class="op">]</span>,</span>
 <span>  pch <span class="op">=</span> <span class="st">"."</span>,</span>
-<span>  col <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/ifelse.html" class="external-link">ifelse</a></span><span class="op">(</span><span class="va">stops</span><span class="op">$</span><span class="va">StopType</span><span class="op">[</span><span class="va">ok</span><span class="op">]</span> <span class="op">==</span> <span class="st">"RLY"</span>, <span class="st">"#d62728"</span>, <span class="st">"#1f77b4"</span><span class="op">)</span>,</span>
+<span>  col <span class="op">=</span> <span class="st">"#1f77b4"</span>,</span>
 <span>  xlab <span class="op">=</span> <span class="st">"Longitude"</span>,</span>
 <span>  ylab <span class="op">=</span> <span class="st">"Latitude"</span>,</span>
-<span>  main <span class="op">=</span> <span class="st">"West Yorkshire NaPTAN Stops (Rail Highlighted in Red)"</span></span>
+<span>  main <span class="op">=</span> <span class="st">"West Yorkshire NaPTAN Stops (Rail Stations in Red)"</span></span>
+<span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/graphics/points.html" class="external-link">points</a></span><span class="op">(</span></span>
+<span>  <span class="va">stops</span><span class="op">$</span><span class="va">Longitude</span><span class="op">[</span><span class="va">ok</span><span class="op">]</span><span class="op">[</span><span class="va">is_rail</span><span class="op">]</span>,</span>
+<span>  <span class="va">stops</span><span class="op">$</span><span class="va">Latitude</span><span class="op">[</span><span class="va">ok</span><span class="op">]</span><span class="op">[</span><span class="va">is_rail</span><span class="op">]</span>,</span>
+<span>  pch <span class="op">=</span> <span class="fl">19</span>,</span>
+<span>  cex <span class="op">=</span> <span class="fl">0.7</span>,</span>
+<span>  col <span class="op">=</span> <span class="st">"#d62728"</span></span>
 <span><span class="op">)</span></span></code></pre></div>
+<p><img src="open-datasets_files/figure-html/naptan-map-1.png" class="r-plt" alt="" width="840"></p>
 </div>
 <div class="section level2">
 <h2 id="example-2-traveline-national-operator-codes-noc">Example 2: Traveline National Operator Codes (NOC)<a class="anchor" aria-label="anchor" href="#example-2-traveline-national-operator-codes-noc"></a>
 </h2>
 <p>Download the live XML database from <a href="https://www.travelinedata.org.uk/noc/api/1.0/nocrecords.xml" class="external-link uri">https://www.travelinedata.org.uk/noc/api/1.0/nocrecords.xml</a>
 and summarise its tables:</p>
-<div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">noc_file</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/uk_noc_download.html">uk_noc_download</a></span><span class="op">(</span><span class="op">)</span></span>
+<div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">noc_file</span> <span class="op">&lt;-</span> <span class="fu">fetch_or_release</span><span class="op">(</span><span class="fu"><a href="../reference/uk_noc_download.html">uk_noc_download</a></span><span class="op">(</span><span class="op">)</span>, <span class="st">"noc_2026-12-01.xml"</span><span class="op">)</span></span>
 <span><span class="va">noc_summary</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/uk_noc_summary.html">uk_noc_summary</a></span><span class="op">(</span><span class="va">noc_file</span><span class="op">)</span></span>
 <span><span class="va">noc_summary</span><span class="op">$</span><span class="va">generation_date</span></span>
+<span><span class="co">#&gt; [1] "2026-12-01T14:36:44+00:00"</span></span>
 <span><span class="va">noc_summary</span><span class="op">$</span><span class="va">tables</span></span>
+<span><span class="co">#&gt;                 table records</span></span>
+<span><span class="co">#&gt; 1           DataOwner       1</span></span>
+<span><span class="co">#&gt; 2              Groups      93</span></span>
+<span><span class="co">#&gt; 3             Licence    2054</span></span>
+<span><span class="co">#&gt; 4 ManagementDivisions    3063</span></span>
+<span><span class="co">#&gt; 5            NOCTable    3286</span></span>
+<span><span class="co">#&gt; 6            NOCLines    3546</span></span>
+<span><span class="co">#&gt; 7           Operators    3137</span></span>
+<span><span class="co">#&gt; 8          PublicName    3243</span></span>
 <span></span>
-<span><span class="co"># Visualisation placeholder: record counts per NOC XML table</span></span>
 <span><span class="va">tbl</span> <span class="op">&lt;-</span> <span class="va">noc_summary</span><span class="op">$</span><span class="va">tables</span><span class="op">[</span><span class="fu"><a href="https://rdrr.io/r/base/order.html" class="external-link">order</a></span><span class="op">(</span><span class="va">noc_summary</span><span class="op">$</span><span class="va">tables</span><span class="op">$</span><span class="va">records</span><span class="op">)</span>, <span class="op">]</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/graphics/par.html" class="external-link">par</a></span><span class="op">(</span>mar <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">5</span>, <span class="fl">11</span>, <span class="fl">3</span>, <span class="fl">2</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/graphics/barplot.html" class="external-link">barplot</a></span><span class="op">(</span></span>
@@ -153,39 +182,60 @@ and summarise its tables:</p>
 <span>  xlab <span class="op">=</span> <span class="st">"Record count"</span>,</span>
 <span>  main <span class="op">=</span> <span class="st">"Traveline NOC XML Table Sizes"</span></span>
 <span><span class="op">)</span></span></code></pre></div>
+<p><img src="open-datasets_files/figure-html/noc-tables-1.png" class="r-plt" alt="" width="840"></p>
 </div>
 <div class="section level2">
-<h2 id="example-3-northern-ireland-railways-transxchange-2-4-to-gtfs">Example 3: Northern Ireland Railways TransXChange 2.4 to GTFS<a class="anchor" aria-label="anchor" href="#example-3-northern-ireland-railways-transxchange-2-4-to-gtfs"></a>
+<h2 id="example-3-northern-ireland-railways-transxchange-2-4">Example 3: Northern Ireland Railways TransXChange 2.4<a class="anchor" aria-label="anchor" href="#example-3-northern-ireland-railways-transxchange-2-4"></a>
 </h2>
 <p>Query the OpenDataNI CKAN API (<a href="https://admin.opendatani.gov.uk/api/3/action/package_search?q=organization:translink&amp;rows=50" class="external-link uri">https://admin.opendatani.gov.uk/api/3/action/package_search?q=organization:translink&amp;rows=50</a>)
-to resolve the current TransXChange ZIP URL dynamically, then optionally
-convert to GTFS with <code>UK2GTFS</code>:</p>
-<div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">ni_zips</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/uk_ni_list_resources.html">uk_ni_list_resources</a></span><span class="op">(</span>format_filter <span class="op">=</span> <span class="st">"ZIP"</span><span class="op">)</span></span>
-<span><span class="va">ni_zips</span><span class="op">[</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"dataset_slug"</span>, <span class="st">"resource_name"</span>, <span class="st">"metadata_modified"</span><span class="op">)</span><span class="op">]</span></span>
+to resolve the current TransXChange ZIP URL dynamically and plot the
+embedded station coordinates:</p>
+<div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">ni_zips</span> <span class="op">&lt;-</span> <span class="kw"><a href="https://rdrr.io/r/base/conditions.html" class="external-link">tryCatch</a></span><span class="op">(</span><span class="fu"><a href="../reference/uk_ni_list_resources.html">uk_ni_list_resources</a></span><span class="op">(</span>format_filter <span class="op">=</span> <span class="st">"ZIP"</span><span class="op">)</span>, error <span class="op">=</span> <span class="kw">function</span><span class="op">(</span><span class="va">e</span><span class="op">)</span> <span class="cn">NULL</span><span class="op">)</span></span>
+<span><span class="kw">if</span> <span class="op">(</span><span class="op">!</span><span class="fu"><a href="https://rdrr.io/r/base/NULL.html" class="external-link">is.null</a></span><span class="op">(</span><span class="va">ni_zips</span><span class="op">)</span><span class="op">)</span> <span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="va">ni_zips</span><span class="op">[</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"dataset_slug"</span>, <span class="st">"resource_name"</span>, <span class="st">"metadata_modified"</span><span class="op">)</span><span class="op">]</span>, <span class="fl">5</span><span class="op">)</span></span>
+<span><span class="co">#&gt;                                                   dataset_slug</span></span>
+<span><span class="co">#&gt; 1        ulsterbus-and-goldline-timetable-data-from-08-11-2023</span></span>
+<span><span class="co">#&gt; 2 metro-timetable-data-valid-from-18-june-until-31-august-2016</span></span>
+<span><span class="co">#&gt; 3                                                nir20160126v2</span></span>
+<span><span class="co">#&gt; 4                                   translink-ulsterbus-routes</span></span>
+<span><span class="co">#&gt; 5                                   translink-metro-bus-routes</span></span>
+<span><span class="co">#&gt;                                         resource_name</span></span>
+<span><span class="co">#&gt; 1                                Ulsterbus Timetables</span></span>
+<span><span class="co">#&gt; 2                           Metro &amp; Glider timetables</span></span>
+<span><span class="co">#&gt; 3                          NIR Rail TransXchange data</span></span>
+<span><span class="co">#&gt; 4                          Translink Ulsterbus Routes</span></span>
+<span><span class="co">#&gt; 5 Translink Metro Routes - updated 23 September 2025.</span></span>
+<span><span class="co">#&gt;            metadata_modified</span></span>
+<span><span class="co">#&gt; 1 2026-11-13T09:11:53.295797</span></span>
+<span><span class="co">#&gt; 2 2026-11-13T08:57:39.017361</span></span>
+<span><span class="co">#&gt; 3 2026-10-02T09:48:43.277273</span></span>
+<span><span class="co">#&gt; 4 2025-09-23T14:22:07.089663</span></span>
+<span><span class="co">#&gt; 5 2025-09-23T14:19:15.640637</span></span>
 <span></span>
-<span><span class="va">ni_zip</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/uk_ni_download_timetables.html">uk_ni_download_timetables</a></span><span class="op">(</span>feeds <span class="op">=</span> <span class="st">"rail"</span><span class="op">)</span><span class="op">[[</span><span class="st">"rail"</span><span class="op">]</span><span class="op">]</span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/utils/unzip.html" class="external-link">unzip</a></span><span class="op">(</span><span class="va">ni_zip</span>, list <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
+<span><span class="va">ni_zip</span> <span class="op">&lt;-</span> <span class="fu">fetch_or_release</span><span class="op">(</span></span>
+<span>  <span class="fu"><a href="../reference/uk_ni_download_timetables.html">uk_ni_download_timetables</a></span><span class="op">(</span>feeds <span class="op">=</span> <span class="st">"rail"</span><span class="op">)</span><span class="op">[[</span><span class="st">"rail"</span><span class="op">]</span><span class="op">]</span>,</span>
+<span>  <span class="st">"2026-12-01_nir-and-enterprise-10-sept-26.zip"</span></span>
+<span><span class="op">)</span></span>
+<span><span class="va">ni_dir</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/file.path.html" class="external-link">file.path</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/tempfile.html" class="external-link">tempdir</a></span><span class="op">(</span><span class="op">)</span>, <span class="st">"ni_rail_txc"</span><span class="op">)</span></span>
+<span><span class="va">xml_files</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/utils/unzip.html" class="external-link">unzip</a></span><span class="op">(</span><span class="va">ni_zip</span>, exdir <span class="op">=</span> <span class="va">ni_dir</span><span class="op">)</span></span>
 <span></span>
-<span><span class="kw">if</span> <span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/ns-load.html" class="external-link">requireNamespace</a></span><span class="op">(</span><span class="st">"UK2GTFS"</span>, quietly <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span><span class="op">)</span> <span class="op">{</span></span>
-<span>  <span class="va">gtfs</span> <span class="op">&lt;-</span> <span class="fu">UK2GTFS</span><span class="fu">::</span><span class="fu"><a href="https://itsleeds.github.io/UK2GTFS/reference/transxchange2gtfs.html" class="external-link">transxchange2gtfs</a></span><span class="op">(</span></span>
-<span>    path_in <span class="op">=</span> <span class="va">ni_zip</span>,</span>
-<span>    stop_locations <span class="op">=</span> <span class="st">"txc"</span>,</span>
-<span>    naptan <span class="op">=</span> <span class="cn">NULL</span></span>
-<span>  <span class="op">)</span></span>
+<span><span class="va">doc</span> <span class="op">&lt;-</span> <span class="fu">xml2</span><span class="fu">::</span><span class="fu"><a href="http://xml2.r-lib.org/reference/read_xml.html" class="external-link">read_xml</a></span><span class="op">(</span><span class="va">xml_files</span><span class="op">[</span><span class="fl">1</span><span class="op">]</span><span class="op">)</span></span>
+<span><span class="va">ns</span> <span class="op">&lt;-</span> <span class="fu">xml2</span><span class="fu">::</span><span class="fu"><a href="http://xml2.r-lib.org/reference/xml_ns.html" class="external-link">xml_ns_rename</a></span><span class="op">(</span><span class="fu">xml2</span><span class="fu">::</span><span class="fu"><a href="http://xml2.r-lib.org/reference/xml_ns.html" class="external-link">xml_ns</a></span><span class="op">(</span><span class="va">doc</span><span class="op">)</span>, d1 <span class="op">=</span> <span class="st">"txc"</span><span class="op">)</span></span>
+<span><span class="va">lons</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/numeric.html" class="external-link">as.numeric</a></span><span class="op">(</span><span class="fu">xml2</span><span class="fu">::</span><span class="fu"><a href="http://xml2.r-lib.org/reference/xml_text.html" class="external-link">xml_text</a></span><span class="op">(</span><span class="fu">xml2</span><span class="fu">::</span><span class="fu"><a href="http://xml2.r-lib.org/reference/xml_find_all.html" class="external-link">xml_find_all</a></span><span class="op">(</span><span class="va">doc</span>, <span class="st">".//txc:StopPoint//txc:Longitude"</span>, <span class="va">ns</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="va">lats</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/numeric.html" class="external-link">as.numeric</a></span><span class="op">(</span><span class="fu">xml2</span><span class="fu">::</span><span class="fu"><a href="http://xml2.r-lib.org/reference/xml_text.html" class="external-link">xml_text</a></span><span class="op">(</span><span class="fu">xml2</span><span class="fu">::</span><span class="fu"><a href="http://xml2.r-lib.org/reference/xml_find_all.html" class="external-link">xml_find_all</a></span><span class="op">(</span><span class="va">doc</span>, <span class="st">".//txc:StopPoint//txc:Latitude"</span>, <span class="va">ns</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="va">ok_ni</span> <span class="op">&lt;-</span> <span class="op">!</span><span class="fu"><a href="https://rdrr.io/r/base/NA.html" class="external-link">is.na</a></span><span class="op">(</span><span class="va">lons</span><span class="op">)</span> <span class="op">&amp;</span> <span class="op">!</span><span class="fu"><a href="https://rdrr.io/r/base/NA.html" class="external-link">is.na</a></span><span class="op">(</span><span class="va">lats</span><span class="op">)</span> <span class="op">&amp;</span> <span class="va">lons</span> <span class="op">&lt;</span> <span class="fl">0</span> <span class="op">&amp;</span> <span class="va">lats</span> <span class="op">&gt;</span> <span class="fl">50</span></span>
 <span></span>
-<span>  <span class="co"># Visualisation placeholder: NI Railways station coordinates</span></span>
-<span>  <span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span></span>
-<span>    <span class="va">gtfs</span><span class="op">$</span><span class="va">stops</span><span class="op">$</span><span class="va">stop_lon</span>,</span>
-<span>    <span class="va">gtfs</span><span class="op">$</span><span class="va">stops</span><span class="op">$</span><span class="va">stop_lat</span>,</span>
-<span>    pch <span class="op">=</span> <span class="fl">19</span>,</span>
-<span>    cex <span class="op">=</span> <span class="fl">0.7</span>,</span>
-<span>    col <span class="op">=</span> <span class="st">"#9467bd"</span>,</span>
-<span>    xlab <span class="op">=</span> <span class="st">"Longitude"</span>,</span>
-<span>    ylab <span class="op">=</span> <span class="st">"Latitude"</span>,</span>
-<span>    main <span class="op">=</span> <span class="st">"Northern Ireland Railways and Enterprise Stops (GTFS)"</span></span>
-<span>  <span class="op">)</span></span>
-<span><span class="op">}</span></span></code></pre></div>
+<span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span></span>
+<span>  <span class="va">lons</span><span class="op">[</span><span class="va">ok_ni</span><span class="op">]</span>,</span>
+<span>  <span class="va">lats</span><span class="op">[</span><span class="va">ok_ni</span><span class="op">]</span>,</span>
+<span>  pch <span class="op">=</span> <span class="fl">19</span>,</span>
+<span>  cex <span class="op">=</span> <span class="fl">0.7</span>,</span>
+<span>  col <span class="op">=</span> <span class="st">"#9467bd"</span>,</span>
+<span>  xlab <span class="op">=</span> <span class="st">"Longitude"</span>,</span>
+<span>  ylab <span class="op">=</span> <span class="st">"Latitude"</span>,</span>
+<span>  main <span class="op">=</span> <span class="st">"Northern Ireland Railways and Enterprise Stops (TransXChange 2.4)"</span></span>
+<span><span class="op">)</span></span></code></pre></div>
+<p><img src="open-datasets_files/figure-html/ni-rail-1.png" class="r-plt" alt="" width="840"></p>
 </div>
 <div class="section level2">
 <h2 id="example-4-bods-public-bulk-archives-timetables-fares-and-disruptions">Example 4: BODS Public Bulk Archives (Timetables, Fares, and
@@ -195,16 +245,27 @@ Disruptions)<a class="anchor" aria-label="anchor" href="#example-4-bods-public-b
 <code>timetables_txc</code> (around 2.3 GB) and <code>fares</code>
 (around 2.3 GB, NeTEx XML) are large daily archives, inspect metadata
 via <code>HEAD</code> requests before downloading:</p>
-<div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">bods_meta</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/uk_bods_bulk_info.html">uk_bods_bulk_info</a></span><span class="op">(</span><span class="op">)</span></span>
 <span><span class="va">bods_meta</span><span class="op">[</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"feed"</span>, <span class="st">"status"</span>, <span class="st">"size_mb"</span>, <span class="st">"last_modified"</span><span class="op">)</span><span class="op">]</span></span>
+<span><span class="co">#&gt;             feed status size_mb                 last_modified</span></span>
+<span><span class="co">#&gt; 1           gtfs    200      NA                          &lt;NA&gt;</span></span>
+<span><span class="co">#&gt; 2 timetables_txc    200 2320.55 Tue, 01 Dec 2026 00:36:38 GMT</span></span>
+<span><span class="co">#&gt; 3          fares    200 2272.86 Tue, 01 Dec 2026 01:05:39 GMT</span></span>
+<span><span class="co">#&gt; 4    disruptions    200    0.24 Tue, 01 Dec 2026 16:23:27 GMT</span></span>
+<span><span class="co">#&gt; 5     avl_sirivm    200    2.40 Tue, 01 Dec 2026 16:24:20 GMT</span></span>
+<span><span class="co">#&gt; 6     avl_gtfsrt    200    1.80 Tue, 01 Dec 2026 16:24:19 GMT</span></span>
 <span></span>
-<span><span class="co"># Download the lightweight SIRI-SX disruptions snapshot (around 0.24 MB zipped)</span></span>
-<span><span class="va">disruptions_zip</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/uk_bods_download_bulk.html">uk_bods_download_bulk</a></span><span class="op">(</span><span class="st">"disruptions"</span><span class="op">)</span></span>
+<span><span class="va">disruptions_zip</span> <span class="op">&lt;-</span> <span class="fu">fetch_or_release</span><span class="op">(</span></span>
+<span>  <span class="fu"><a href="../reference/uk_bods_download_bulk.html">uk_bods_download_bulk</a></span><span class="op">(</span><span class="st">"disruptions"</span><span class="op">)</span>,</span>
+<span>  <span class="st">"bods_disruptions_2026-12-01.zip"</span></span>
+<span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/utils/unzip.html" class="external-link">unzip</a></span><span class="op">(</span><span class="va">disruptions_zip</span>, list <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
+<span><span class="co">#&gt;         Name  Length                Date</span></span>
+<span><span class="co">#&gt; 1 sirisx.xml 4860980 2026-12-01 16:23:00</span></span>
 <span></span>
-<span><span class="co"># Visualisation placeholder: compare BODS bulk archive sizes (log scale)</span></span>
-<span><span class="va">known</span> <span class="op">&lt;-</span> <span class="va">bods_meta</span><span class="op">[</span><span class="op">!</span><span class="fu"><a href="https://rdrr.io/r/base/NA.html" class="external-link">is.na</a></span><span class="op">(</span><span class="va">bods_meta</span><span class="op">$</span><span class="va">size_mb</span><span class="op">)</span>, <span class="op">]</span></span>
+<span><span class="va">known</span> <span class="op">&lt;-</span> <span class="va">bods_meta</span><span class="op">[</span><span class="op">!</span><span class="fu"><a href="https://rdrr.io/r/base/NA.html" class="external-link">is.na</a></span><span class="op">(</span><span class="va">bods_meta</span><span class="op">$</span><span class="va">size_mb</span><span class="op">)</span> <span class="op">&amp;</span> <span class="va">bods_meta</span><span class="op">$</span><span class="va">size_mb</span> <span class="op">&gt;</span> <span class="fl">0</span>, <span class="op">]</span></span>
+<span><span class="va">known</span> <span class="op">&lt;-</span> <span class="va">known</span><span class="op">[</span><span class="fu"><a href="https://rdrr.io/r/base/order.html" class="external-link">order</a></span><span class="op">(</span><span class="va">known</span><span class="op">$</span><span class="va">size_mb</span><span class="op">)</span>, <span class="op">]</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/graphics/par.html" class="external-link">par</a></span><span class="op">(</span>mar <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">5</span>, <span class="fl">9</span>, <span class="fl">3</span>, <span class="fl">2</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/graphics/barplot.html" class="external-link">barplot</a></span><span class="op">(</span></span>
 <span>  <span class="va">known</span><span class="op">$</span><span class="va">size_mb</span>,</span>
@@ -216,6 +277,7 @@ via <code>HEAD</code> requests before downloading:</p>
 <span>  xlab <span class="op">=</span> <span class="st">"Archive size in MB (log scale)"</span>,</span>
 <span>  main <span class="op">=</span> <span class="st">"BODS Public Bulk Archive Sizes"</span></span>
 <span><span class="op">)</span></span></code></pre></div>
+<p><img src="open-datasets_files/figure-html/bods-sizes-1.png" class="r-plt" alt="" width="840"></p>
 </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
     </nav></aside>

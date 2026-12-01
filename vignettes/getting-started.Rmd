@@ -11,13 +11,15 @@ vignette: >
 knitr::opts_chunk$set(
   collapse = TRUE,
   comment = "#>",
-  eval = FALSE
+  fig.width = 7,
+  fig.height = 4.5,
+  dpi = 120
 )
 ```
 
 `uktransit` provides programmatic access to UK public transport timetable, stop, operator, fare, and disruption datasets as part of the SCRAPE (Systematic Collection and Research of APIs for Public Evidence) project.
 
-> Placeholder vignette: code chunks and visualisations below are unevaluated placeholders illustrating the core `uktransit` workflow against live UK open data endpoints.
+> Placeholder vignette: open-data examples below run against live UK endpoints; authenticated examples (TNDS and National Rail) are shown as unevaluated code.
 
 ## Official Data Endpoints
 
@@ -32,7 +34,7 @@ The package connects directly to the upstream UK transport portals and APIs:
 
 ## Installation
 
-```{r}
+```{r, eval = FALSE}
 # install.packages("pak")
 pak::pak("itsleeds/uktransit")
 
@@ -44,7 +46,7 @@ pak::pak("itsleeds/UK2GTFS")
 
 Several major UK transport feeds require no API key or login:
 
-```{r}
+```{r open-quickstart, message = FALSE}
 library(uktransit)
 
 # 1. NaPTAN bus and rail stop locations (filter by ATCO area code, e.g. 450 for West Yorkshire)
@@ -58,20 +60,16 @@ noc_info <- uk_noc_summary(noc_path)
 noc_info$tables
 
 # 3. Northern Ireland (Translink / OpenDataNI) timetables via CKAN
-uk_ni_list_resources(format_filter = "ZIP")
-ni_rail_zip <- uk_ni_download_timetables(feeds = "rail")
+head(uk_ni_list_resources(format_filter = "ZIP")[, c("dataset_slug", "resource_name")], 5)
 
 # 4. BODS public bulk archive metadata (sizes and Last-Modified before downloading)
 bods_info <- uk_bods_bulk_info()
-bods_info
+bods_info[, c("feed", "status", "size_mb", "last_modified")]
 ```
 
-## 2. Quick Visualisations (Placeholder Outputs)
+## 2. Quick Visualisations
 
-The snippets below illustrate quick exploratory plots built with base R graphics (kept unevaluated as placeholders):
-
-```{r}
-# Spatial distribution of NaPTAN stops in West Yorkshire (ATCO 450)
+```{r quick-plots, message = FALSE}
 valid_coords <- !is.na(stops$Longitude) & !is.na(stops$Latitude)
 plot(
   stops$Longitude[valid_coords],
@@ -81,19 +79,6 @@ plot(
   xlab = "Longitude",
   ylab = "Latitude",
   main = "NaPTAN Stops in West Yorkshire (ATCO 450)"
-)
-
-# Relative sizes (MB) of unauthenticated BODS bulk archives
-sizes <- bods_info[!is.na(bods_info$size_mb), ]
-par(mar = c(5, 9, 3, 2))
-barplot(
-  sizes$size_mb,
-  names.arg = sizes$feed,
-  horiz = TRUE,
-  las = 1,
-  col = "#2ca02c",
-  xlab = "Archive size (MB)",
-  main = "BODS Public Bulk Archive Sizes"
 )
 ```
 
@@ -109,7 +94,7 @@ NRDP_USER="your-nrdp-email"
 NRDP_PASS="your-nrdp-password"
 ```
 
-```{r}
+```{r, eval = FALSE}
 # List regional TransXChange ZIP archives on the TNDS FTP server
 uk_tnds_list()
 
@@ -125,8 +110,9 @@ uk_rail_download(feed = "fares")
 
 `uktransit` keeps `UK2GTFS` in `Suggests` so archiving servers stay lightweight. When `UK2GTFS` is installed, downloaded TransXChange archives can be passed directly to `UK2GTFS::transxchange2gtfs()`:
 
-```{r}
+```{r, eval = FALSE}
 if (requireNamespace("UK2GTFS", quietly = TRUE)) {
+  ni_rail_zip <- uk_ni_download_timetables(feeds = "rail")
   gtfs <- UK2GTFS::transxchange2gtfs(
     path_in = ni_rail_zip[["rail"]],
     stop_locations = "txc",

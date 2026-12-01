@@ -11,11 +11,13 @@ vignette: >
 knitr::opts_chunk$set(
   collapse = TRUE,
   comment = "#>",
-  eval = FALSE
+  fig.width = 7,
+  fig.height = 4.5,
+  dpi = 120
 )
 ```
 
-> Placeholder vignette: code chunks and plots below are unevaluated placeholders demonstrating how to import and visualise real UK open-licence datasets directly from official endpoints, with optional pinned snapshots on GitHub Releases.
+> Placeholder vignette: examples and plots below are generated live from real UK open-licence endpoints and will be expanded as the package matures.
 
 ## Direct Upstream Endpoints
 
@@ -35,14 +37,13 @@ For reproducible offline snapshots from 2026-12-01, matching files are also arch
 
 Download stops directly from the DfT NaPTAN v1 API (<https://naptan.api.dft.gov.uk/v1/access-nodes?atcoAreaCodes=450&dataFormat=csv>) and inspect stop types and locations:
 
-```{r}
+```{r naptan-stops, message = FALSE}
 library(uktransit)
 
 naptan_file <- uk_naptan_download(atco_area_codes = "450", format = "csv")
 stops <- readr::read_csv(naptan_file, show_col_types = FALSE)
 nrow(stops)
 
-# Visualisation placeholder: stop counts by StopType
 stop_counts <- sort(table(stops$StopType))
 par(mar = c(5, 6, 3, 2))
 barplot(
@@ -53,17 +54,26 @@ barplot(
   xlab = "Number of stops",
   main = "NaPTAN Stops by Type (West Yorkshire, ATCO 450)"
 )
+```
 
-# Visualisation placeholder: geographic map of stop locations
+```{r naptan-map, message = FALSE}
 ok <- !is.na(stops$Longitude) & !is.na(stops$Latitude)
+is_rail <- stops$StopType[ok] == "RLY"
 plot(
   stops$Longitude[ok],
   stops$Latitude[ok],
   pch = ".",
-  col = ifelse(stops$StopType[ok] == "RLY", "#d62728", "#1f77b4"),
+  col = "#1f77b4",
   xlab = "Longitude",
   ylab = "Latitude",
-  main = "West Yorkshire NaPTAN Stops (Rail Highlighted in Red)"
+  main = "West Yorkshire NaPTAN Stops (Rail Stations in Red)"
+)
+points(
+  stops$Longitude[ok][is_rail],
+  stops$Latitude[ok][is_rail],
+  pch = 19,
+  cex = 0.7,
+  col = "#d62728"
 )
 ```
 
@@ -71,13 +81,12 @@ plot(
 
 Download the live XML database from <https://www.travelinedata.org.uk/noc/api/1.0/nocrecords.xml> and summarise its tables:
 
-```{r}
+```{r noc-tables, message = FALSE}
 noc_file <- uk_noc_download()
 noc_summary <- uk_noc_summary(noc_file)
 noc_summary$generation_date
 noc_summary$tables
 
-# Visualisation placeholder: record counts per NOC XML table
 tbl <- noc_summary$tables[order(noc_summary$tables$records), ]
 par(mar = c(5, 11, 3, 2))
 barplot(
@@ -91,52 +100,49 @@ barplot(
 )
 ```
 
-## Example 3: Northern Ireland Railways TransXChange 2.4 to GTFS
+## Example 3: Northern Ireland Railways TransXChange 2.4
 
-Query the OpenDataNI CKAN API (<https://admin.opendatani.gov.uk/api/3/action/package_search?q=organization:translink&rows=50>) to resolve the current TransXChange ZIP URL dynamically, then optionally convert to GTFS with `UK2GTFS`:
+Query the OpenDataNI CKAN API (<https://admin.opendatani.gov.uk/api/3/action/package_search?q=organization:translink&rows=50>) to resolve the current TransXChange ZIP URL dynamically and plot the embedded station coordinates:
 
-```{r}
+```{r ni-rail, message = FALSE}
 ni_zips <- uk_ni_list_resources(format_filter = "ZIP")
-ni_zips[, c("dataset_slug", "resource_name", "metadata_modified")]
+head(ni_zips[, c("dataset_slug", "resource_name", "metadata_modified")], 5)
 
 ni_zip <- uk_ni_download_timetables(feeds = "rail")[["rail"]]
-unzip(ni_zip, list = TRUE)
+ni_dir <- file.path(tempdir(), "ni_rail_txc")
+xml_files <- unzip(ni_zip, exdir = ni_dir)
 
-if (requireNamespace("UK2GTFS", quietly = TRUE)) {
-  gtfs <- UK2GTFS::transxchange2gtfs(
-    path_in = ni_zip,
-    stop_locations = "txc",
-    naptan = NULL
-  )
+doc <- xml2::read_xml(xml_files[1])
+ns <- xml2::xml_ns_rename(xml2::xml_ns(doc), d1 = "txc")
+lons <- as.numeric(xml2::xml_text(xml2::xml_find_all(doc, ".//txc:StopPoint//txc:Longitude", ns)))
+lats <- as.numeric(xml2::xml_text(xml2::xml_find_all(doc, ".//txc:StopPoint//txc:Latitude", ns)))
+ok_ni <- !is.na(lons) & !is.na(lats) & lons < 0 & lats > 50
 
-  # Visualisation placeholder: NI Railways station coordinates
-  plot(
-    gtfs$stops$stop_lon,
-    gtfs$stops$stop_lat,
-    pch = 19,
-    cex = 0.7,
-    col = "#9467bd",
-    xlab = "Longitude",
-    ylab = "Latitude",
-    main = "Northern Ireland Railways and Enterprise Stops (GTFS)"
-  )
-}
+plot(
+  lons[ok_ni],
+  lats[ok_ni],
+  pch = 19,
+  cex = 0.7,
+  col = "#9467bd",
+  xlab = "Longitude",
+  ylab = "Latitude",
+  main = "Northern Ireland Railways and Enterprise Stops (TransXChange 2.4)"
+)
 ```
 
 ## Example 4: BODS Public Bulk Archives (Timetables, Fares, and Disruptions)
 
 BODS publishes six unauthenticated bulk ZIP archives at <https://data.bus-data.dft.gov.uk/>. Because `timetables_txc` (around 2.3 GB) and `fares` (around 2.3 GB, NeTEx XML) are large daily archives, inspect metadata via `HEAD` requests before downloading:
 
-```{r}
+```{r bods-sizes, message = FALSE}
 bods_meta <- uk_bods_bulk_info()
 bods_meta[, c("feed", "status", "size_mb", "last_modified")]
 
-# Download the lightweight SIRI-SX disruptions snapshot (around 0.24 MB zipped)
 disruptions_zip <- uk_bods_download_bulk("disruptions")
 unzip(disruptions_zip, list = TRUE)
 
-# Visualisation placeholder: compare BODS bulk archive sizes (log scale)
-known <- bods_meta[!is.na(bods_meta$size_mb), ]
+known <- bods_meta[!is.na(bods_meta$size_mb) & bods_meta$size_mb > 0, ]
+known <- known[order(known$size_mb), ]
 par(mar = c(5, 9, 3, 2))
 barplot(
   known$size_mb,

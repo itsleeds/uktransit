@@ -49,18 +49,31 @@ Several major UK transport feeds require no API key or login:
 ```{r open-quickstart, message = FALSE}
 library(uktransit)
 
+release_base <- "https://github.com/itsleeds/uktransit/releases/download/data-2026-12-01"
+fetch_or_release <- function(expr, asset) {
+  tryCatch(expr, error = function(e) {
+    dest <- file.path(tempdir(), asset)
+    utils::download.file(file.path(release_base, asset), dest, mode = "wb", quiet = TRUE)
+    dest
+  })
+}
+
 # 1. NaPTAN bus and rail stop locations (filter by ATCO area code, e.g. 450 for West Yorkshire)
-naptan_path <- uk_naptan_download(atco_area_codes = "450", format = "csv")
+naptan_path <- fetch_or_release(
+  uk_naptan_download(atco_area_codes = "450", format = "csv"),
+  "naptan_450_2026-12-01.csv"
+)
 stops <- readr::read_csv(naptan_path, show_col_types = FALSE)
 head(stops[, c("ATCOCode", "CommonName", "Longitude", "Latitude", "StopType")])
 
 # 2. Traveline National Operator Codes (NOC) complete XML
-noc_path <- uk_noc_download()
+noc_path <- fetch_or_release(uk_noc_download(), "noc_2026-12-01.xml")
 noc_info <- uk_noc_summary(noc_path)
 noc_info$tables
 
 # 3. Northern Ireland (Translink / OpenDataNI) timetables via CKAN
-head(uk_ni_list_resources(format_filter = "ZIP")[, c("dataset_slug", "resource_name")], 5)
+ni_res <- tryCatch(uk_ni_list_resources(format_filter = "ZIP"), error = function(e) NULL)
+if (!is.null(ni_res)) head(ni_res[, c("dataset_slug", "resource_name")], 5)
 
 # 4. BODS public bulk archive metadata (sizes and Last-Modified before downloading)
 bods_info <- uk_bods_bulk_info()

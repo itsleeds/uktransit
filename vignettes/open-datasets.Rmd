@@ -40,7 +40,19 @@ Download stops directly from the DfT NaPTAN v1 API (<https://naptan.api.dft.gov.
 ```{r naptan-stops, message = FALSE}
 library(uktransit)
 
-naptan_file <- uk_naptan_download(atco_area_codes = "450", format = "csv")
+release_base <- "https://github.com/itsleeds/uktransit/releases/download/data-2026-12-01"
+fetch_or_release <- function(expr, asset) {
+  tryCatch(expr, error = function(e) {
+    dest <- file.path(tempdir(), asset)
+    utils::download.file(file.path(release_base, asset), dest, mode = "wb", quiet = TRUE)
+    dest
+  })
+}
+
+naptan_file <- fetch_or_release(
+  uk_naptan_download(atco_area_codes = "450", format = "csv"),
+  "naptan_450_2026-12-01.csv"
+)
 stops <- readr::read_csv(naptan_file, show_col_types = FALSE)
 nrow(stops)
 
@@ -82,7 +94,7 @@ points(
 Download the live XML database from <https://www.travelinedata.org.uk/noc/api/1.0/nocrecords.xml> and summarise its tables:
 
 ```{r noc-tables, message = FALSE}
-noc_file <- uk_noc_download()
+noc_file <- fetch_or_release(uk_noc_download(), "noc_2026-12-01.xml")
 noc_summary <- uk_noc_summary(noc_file)
 noc_summary$generation_date
 noc_summary$tables
@@ -105,10 +117,13 @@ barplot(
 Query the OpenDataNI CKAN API (<https://admin.opendatani.gov.uk/api/3/action/package_search?q=organization:translink&rows=50>) to resolve the current TransXChange ZIP URL dynamically and plot the embedded station coordinates:
 
 ```{r ni-rail, message = FALSE}
-ni_zips <- uk_ni_list_resources(format_filter = "ZIP")
-head(ni_zips[, c("dataset_slug", "resource_name", "metadata_modified")], 5)
+ni_zips <- tryCatch(uk_ni_list_resources(format_filter = "ZIP"), error = function(e) NULL)
+if (!is.null(ni_zips)) head(ni_zips[, c("dataset_slug", "resource_name", "metadata_modified")], 5)
 
-ni_zip <- uk_ni_download_timetables(feeds = "rail")[["rail"]]
+ni_zip <- fetch_or_release(
+  uk_ni_download_timetables(feeds = "rail")[["rail"]],
+  "2026-12-01_nir-and-enterprise-10-sept-26.zip"
+)
 ni_dir <- file.path(tempdir(), "ni_rail_txc")
 xml_files <- unzip(ni_zip, exdir = ni_dir)
 
@@ -138,7 +153,10 @@ BODS publishes six unauthenticated bulk ZIP archives at <https://data.bus-data.d
 bods_meta <- uk_bods_bulk_info()
 bods_meta[, c("feed", "status", "size_mb", "last_modified")]
 
-disruptions_zip <- uk_bods_download_bulk("disruptions")
+disruptions_zip <- fetch_or_release(
+  uk_bods_download_bulk("disruptions"),
+  "bods_disruptions_2026-12-01.zip"
+)
 unzip(disruptions_zip, list = TRUE)
 
 known <- bods_meta[!is.na(bods_meta$size_mb) & bods_meta$size_mb > 0, ]

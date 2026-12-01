@@ -1,0 +1,31 @@
+Package: uktransit
+Title: Programmatic Access to UK Public Transport Datasets
+Version: 0.0.0.9000
+Authors@R: c(
+    person("Robin", "Lovelace", , "r.lovelace@leeds.ac.uk", role = c("aut", "cre")),
+    person("Malcolm", "Morgan", role = "aut")
+  )
+Description: Downloads and manages UK public transport timetable, stop,
+    operator, fare, and disruption datasets from official open data sources
+    including Traveline National Dataset (TNDS), Bus Open Data Service (BODS),
+    National Public Transport Access Nodes (NaPTAN), National Operator Codes
+    (NOC), National Rail Data Portal, and Northern Ireland Translink open data.
+    Developed as part of the SCRAPE (Systematic Collection and Research of APIs
+    for Public Evidence) project.
+License: MIT + file LICENSE
+Encoding: UTF-8
+Roxygen: list(markdown = TRUE)
+RoxygenNote: 7.3.2
+Imports:
+    cli,
+    curl,
+    fs,
+    httr2,
+    jsonlite,
+    readr,
+    xml2
+Suggests:
+    testthat (>= 3.0.0)
+Config/testthat/edition: 3
+URL: https://github.com/itsleeds/uktransit
+BugReports: https://github.com/itsleeds/uktransit/issues

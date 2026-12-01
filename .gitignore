@@ -1,0 +1,15 @@
+.Rproj.user
+.Rhistory
+.RData
+.Ruserdata
+*.Rproj
+_pkgdown.yml
+docs/
+inst/doc/
+*.tar.gz
+*.Rcheck/
+data-raw/downloads/
+*.zip
+*.gpkg
+*.csv
+*.xml

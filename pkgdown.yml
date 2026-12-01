@@ -1,0 +1,10 @@
+pandoc: 3.8.3
+pkgdown: 2.2.1
+pkgdown_sha: ~
+articles:
+  getting-started: getting-started.html
+  open-datasets: open-datasets.html
+last_built: 2026-12-01T14:43Z
+urls:
+  reference: https://itsleeds.github.io/uktransit/reference
+  article: https://itsleeds.github.io/uktransit/articles

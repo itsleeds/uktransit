@@ -1,0 +1,81 @@
+# uktransit
+
+Programmatic access and archiving for UK public transport timetable and
+reference datasets, developed as part of the **SCRAPE** (Systematic
+Collection and Research of APIs for Public Evidence) project.
+
+## Target Data Sources
+
+- **NaPTAN** (National Public Transport Access Nodes) — stop locations
+  (API & bulk CSV/XML)
+- **NOC** (National Operator Codes) — operator reference database (flat
+  file)
+- **BODS** (Bus Open Data Service) — timetables (TransXChange & GTFS),
+  fares (NeTEx), disruptions, locations, coaches
+- **TNDS** (Traveline National Dataset) — regional TransXChange
+  timetables via FTP
+- **National Rail Data Portal** — heavy rail CIF timetables & fares
+- **Northern Ireland (Translink / OpenDataNI)** — open public transport
+  datasets
+
+## Relationship with `UK2GTFS`
+
+`uktransit` handles **data discovery, authentication, downloading, and
+archiving** with a lightweight dependency footprint. It lists
+[`UK2GTFS`](https://github.com/itsleeds/UK2GTFS) in `Suggests` so that:
+
+- `uktransit` can be installed and deployed on archiving servers (e.g.,
+  HASP) without heavy geospatial/conversion dependencies, and can be
+  submitted to CRAN independently.
+- Optional conversion helpers can hand downloaded snapshots directly to
+  `UK2GTFS` when it is installed.
+
+## Status
+
+Early spike / prototyping phase. See open pull requests for endpoint
+discovery findings and prototype downloaders.
+
+# Package index
+
+## Open Reference & Timetable Feeds (No Auth)
+
+- [`uk_naptan_download()`](https://itsleeds.github.io/uktransit/reference/uk_naptan_download.md)
+  : Download NaPTAN Stop Locations
+- [`uk_noc_download()`](https://itsleeds.github.io/uktransit/reference/uk_noc_download.md)
+  : Download National Operator Codes (NOC) Database
+- [`uk_noc_summary()`](https://itsleeds.github.io/uktransit/reference/uk_noc_summary.md)
+  : Inspect NOC XML Metadata and Table Counts
+- [`uk_ni_list_resources()`](https://itsleeds.github.io/uktransit/reference/uk_ni_list_resources.md)
+  : List Translink (Northern Ireland) Open Data Resources
+- [`uk_ni_download_timetables()`](https://itsleeds.github.io/uktransit/reference/uk_ni_download_timetables.md)
+  : Download Latest Translink Timetable ZIP Archives
+
+## Bus Open Data Service (BODS)
+
+- [`uk_bods_bulk_info()`](https://itsleeds.github.io/uktransit/reference/uk_bods_bulk_info.md)
+  : Inspect BODS Unauthenticated Bulk Archive Metadata
+- [`uk_bods_download_bulk()`](https://itsleeds.github.io/uktransit/reference/uk_bods_download_bulk.md)
+  : Download a Public BODS Bulk Archive
+- [`uk_bods_api_get()`](https://itsleeds.github.io/uktransit/reference/uk_bods_api_get.md)
+  : Query the Authenticated BODS REST API v1
+
+## Authenticated Feeds (TNDS & National Rail)
+
+- [`uk_tnds_list()`](https://itsleeds.github.io/uktransit/reference/uk_tnds_list.md)
+  : List Files on the Traveline National Dataset (TNDS) FTP Server
+- [`uk_tnds_download()`](https://itsleeds.github.io/uktransit/reference/uk_tnds_download.md)
+  : Download a Regional Archive from the TNDS FTP Server
+- [`uk_rail_authenticate()`](https://itsleeds.github.io/uktransit/reference/uk_rail_authenticate.md)
+  : Authenticate with the National Rail Data Portal (NRDP)
+- [`uk_rail_download()`](https://itsleeds.github.io/uktransit/reference/uk_rail_download.md)
+  : Download Static Timetable or Fares Archive from National Rail Data
+  Portal
+
+# Articles
+
+### All vignettes
+
+- [Getting Started with
+  uktransit](https://itsleeds.github.io/uktransit/articles/getting-started.md):
+- [Importing Real UK Open Transport
+  Datasets](https://itsleeds.github.io/uktransit/articles/open-datasets.md):

@@ -11,6 +11,13 @@ Programmatic access and archiving for UK public transport timetable and referenc
 - **National Rail Data Portal** — heavy rail CIF timetables & fares
 - **Northern Ireland (Translink / OpenDataNI)** — open public transport datasets
 
+## Relationship with `UK2GTFS`
+
+`uktransit` handles **data discovery, authentication, downloading, and archiving** with a lightweight dependency footprint. It lists [`UK2GTFS`](https://github.com/itsleeds/UK2GTFS) in `Suggests` so that:
+
+- `uktransit` can be installed and deployed on archiving servers (e.g., HASP) without heavy geospatial/conversion dependencies, and can be submitted to CRAN independently.
+- Optional conversion helpers can hand downloaded snapshots directly to `UK2GTFS` when it is installed.
+
 ## Status
 
 Early spike / prototyping phase. See open pull requests for endpoint discovery findings and prototype downloaders.

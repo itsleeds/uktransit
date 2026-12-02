@@ -14,8 +14,9 @@ Description: Downloads and manages UK public transport timetable, stop,
     for Public Evidence) project.
 License: MIT + file LICENSE
 Encoding: UTF-8
+Depends:
+    R (>= 4.1.0)
 Roxygen: list(markdown = TRUE)
-RoxygenNote: 7.3.2
 Imports:
     cli,
     curl,
@@ -23,6 +24,8 @@ Imports:
     httr2,
     jsonlite,
     readr,
+    tools,
+    utils,
     xml2
 Suggests:
     knitr,
@@ -35,3 +38,4 @@ Remotes:
 Config/testthat/edition: 3
 URL: https://github.com/itsleeds/uktransit, https://itsleeds.github.io/uktransit/
 BugReports: https://github.com/itsleeds/uktransit/issues
+Config/roxygen2/version: 8.1.2

@@ -12,3 +12,5 @@ data-raw/downloads/
 *.gpkg
 *.csv
 *.xml
+__pycache__/
+*.pyc

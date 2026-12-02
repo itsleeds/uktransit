@@ -18,8 +18,3 @@ A \code{data.frame} with columns \code{dataset_slug}, \code{dataset_title},
 Queries the OpenDataNI CKAN API (\code{organization:translink}) without
 authentication and returns a data.frame of available datasets and resources.
 }
-\details{
-Dynamically resolving URLs via CKAN is important because Translink keeps
-static dataset slugs (e.g., \code{nir20160126v2}) while changing resource
-filenames on every timetable release.
-}

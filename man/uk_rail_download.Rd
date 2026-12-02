@@ -6,17 +6,21 @@
 \usage{
 uk_rail_download(
   feed = c("timetable", "fares"),
-  dest_dir = tempdir(),
-  token = NULL
+  dest_dir = uk_get_data_directory("rail"),
+  token = NULL,
+  overwrite = FALSE
 )
 }
 \arguments{
 \item{feed}{Either \code{"timetable"} (v3.0) or \code{"fares"} (v2.0).}
 
-\item{dest_dir}{Local directory to save the downloaded ZIP archive.}
+\item{dest_dir}{Local directory to save the downloaded ZIP archive. Defaults to
+\code{uk_get_data_directory("rail")}.}
 
 \item{token}{Optional auth token from \code{uk_rail_authenticate()}. If \code{NULL},
 authenticates automatically using \code{NRDP_USER} and \code{NRDP_PASS}.}
+
+\item{overwrite}{Logical; overwrite existing non-empty file? Defaults to \code{FALSE}.}
 }
 \value{
 Invisibly returns the path to the downloaded ZIP file.

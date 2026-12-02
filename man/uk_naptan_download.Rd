@@ -5,23 +5,27 @@
 \title{Download NaPTAN Stop Locations}
 \usage{
 uk_naptan_download(
-  dest_dir = tempdir(),
+  dest_dir = uk_get_data_directory("naptan"),
   atco_area_codes = NULL,
   format = c("csv", "xml"),
-  filename = NULL
+  filename = NULL,
+  overwrite = FALSE
 )
 }
 \arguments{
-\item{dest_dir}{Directory where the downloaded file will be saved.}
+\item{dest_dir}{Directory where the downloaded file will be saved. Defaults to
+\code{uk_get_data_directory("naptan")}.}
 
 \item{atco_area_codes}{Optional character vector of 3-digit ATCO area codes
 (e.g., \code{"450"} for West Yorkshire). If \code{NULL} (default), downloads the full
-Great Britain dataset (~97 MB CSV).}
+Great Britain dataset (~102 MB CSV).}
 
 \item{format}{Output format: \code{"csv"} (default) or \code{"xml"}.}
 
 \item{filename}{Optional output filename. Defaults to a date-stamped name
-such as \code{"naptan_2026-12-01.csv"} or \code{"naptan_450_2026-12-01.csv"}.}
+such as \code{"naptan_all_2026-12-01.csv"} or \code{"naptan_450_2026-12-01.csv"}.}
+
+\item{overwrite}{Logical; overwrite existing non-empty file? Defaults to \code{FALSE}.}
 }
 \value{
 Invisibly returns the path to the downloaded file.
@@ -29,5 +33,6 @@ Invisibly returns the path to the downloaded file.
 \description{
 Downloads National Public Transport Access Nodes (NaPTAN) stop locations from
 the DfT NaPTAN v1 API (\verb{https://naptan.api.dft.gov.uk/v1/access-nodes}).
-No authentication is required.
+No authentication is required. Note that \code{naptan.api.dft.gov.uk} rejects
+HTTP \code{HEAD} requests (HTTP 405), so downloads stream directly via \code{GET}.
 }

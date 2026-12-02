@@ -5,14 +5,18 @@
 \title{Download National Operator Codes (NOC) Database}
 \usage{
 uk_noc_download(
-  dest_dir = tempdir(),
-  filename = sprintf("noc_\%s.xml", Sys.Date())
+  dest_dir = uk_get_data_directory("noc"),
+  filename = sprintf("noc_\%s.xml", Sys.Date()),
+  overwrite = FALSE
 )
 }
 \arguments{
-\item{dest_dir}{Directory where the downloaded XML file will be saved.}
+\item{dest_dir}{Directory where the downloaded XML file will be saved. Defaults
+to \code{uk_get_data_directory("noc")}.}
 
 \item{filename}{Optional output filename. Defaults to \code{"noc_<YYYY-MM-DD>.xml"}.}
+
+\item{overwrite}{Logical; overwrite existing non-empty file? Defaults to \code{FALSE}.}
 }
 \value{
 Invisibly returns the path to the downloaded XML file.

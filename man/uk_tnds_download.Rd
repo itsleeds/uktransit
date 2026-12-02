@@ -6,7 +6,7 @@
 \usage{
 uk_tnds_download(
   remote_file,
-  dest_dir = tempdir(),
+  dest_dir = uk_get_data_directory("tnds"),
   user = Sys.getenv("TNDS_USER"),
   pass = Sys.getenv("TNDS_PASS")
 )
@@ -14,7 +14,8 @@ uk_tnds_download(
 \arguments{
 \item{remote_file}{Remote path on the TNDS FTP server (e.g., \code{"Y.zip"}).}
 
-\item{dest_dir}{Local directory to save the downloaded ZIP archive.}
+\item{dest_dir}{Local directory to save the downloaded ZIP archive. Defaults to
+\code{uk_get_data_directory("tnds")}.}
 
 \item{user}{Traveline FTP username. Defaults to \code{Sys.getenv("TNDS_USER")}.}
 

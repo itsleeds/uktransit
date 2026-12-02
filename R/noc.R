@@ -4,27 +4,24 @@
 #' from `https://www.travelinedata.org.uk/noc/api/1.0/nocrecords.xml`.
 #' No authentication is required.
 #'
-#' @param dest_dir Directory where the downloaded XML file will be saved.
+#' @param dest_dir Directory where the downloaded XML file will be saved. Defaults
+#'   to `uk_get_data_directory("noc")`.
 #' @param filename Optional output filename. Defaults to `"noc_<YYYY-MM-DD>.xml"`.
+#' @param overwrite Logical; overwrite existing non-empty file? Defaults to `FALSE`.
 #'
 #' @return Invisibly returns the path to the downloaded XML file.
 #' @export
 uk_noc_download <- function(
-  dest_dir = tempdir(),
-  filename = sprintf("noc_%s.xml", Sys.Date())
+  dest_dir = uk_get_data_directory("noc"),
+  filename = sprintf("noc_%s.xml", Sys.Date()),
+  overwrite = FALSE
 ) {
-  fs::dir_create(dest_dir)
   dest_path <- fs::path(dest_dir, filename)
-
-  req <- httr2::request("https://www.travelinedata.org.uk/noc/api/1.0/nocrecords.xml") |>
-    httr2::req_user_agent("uktransit (https://github.com/itsleeds/uktransit)")
-
-  cli::cli_inform("Downloading NOC XML to {.path {dest_path}}...")
-  httr2::req_perform(req, path = dest_path)
-
-  size_mb <- round(as.numeric(fs::file_size(dest_path)) / 1024^2, 2)
-  cli::cli_inform("Saved {.path {dest_path}} ({size_mb} MB).")
-  invisible(dest_path)
+  uk_download_file(
+    url = "https://www.travelinedata.org.uk/noc/api/1.0/nocrecords.xml",
+    dest_path = dest_path,
+    overwrite = overwrite
+  )
 }
 
 #' Inspect NOC XML Metadata and Table Counts

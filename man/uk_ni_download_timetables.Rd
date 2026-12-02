@@ -5,15 +5,19 @@
 \title{Download Latest Translink Timetable ZIP Archives}
 \usage{
 uk_ni_download_timetables(
-  dest_dir = tempdir(),
-  feeds = c("ulsterbus", "metro", "rail")
+  dest_dir = uk_get_data_directory("ni/translink"),
+  feeds = c("ulsterbus", "metro", "rail"),
+  overwrite = FALSE
 )
 }
 \arguments{
-\item{dest_dir}{Directory where the ZIP files will be saved.}
+\item{dest_dir}{Directory where the ZIP files will be saved. Defaults to
+\code{uk_get_data_directory("ni/translink")}.}
 
 \item{feeds}{Character vector of feeds to download. Any subset of
 \code{c("ulsterbus", "metro", "rail")}.}
+
+\item{overwrite}{Logical; overwrite existing non-empty files? Defaults to \code{FALSE}.}
 }
 \value{
 Invisibly returns a named character vector of downloaded file paths.
@@ -21,5 +25,6 @@ Invisibly returns a named character vector of downloaded file paths.
 \description{
 Uses \code{uk_ni_list_resources()} to resolve the current TransXChange ZIP URLs
 for Translink Ulsterbus/Goldliner, Metro/Glider, and NI Railways, and
-downloads them to \code{dest_dir}.
+downloads them to \code{dest_dir}. Note that Translink timetable ZIP hosts may
+enforce Cloudflare WAF checks on automated clients.
 }

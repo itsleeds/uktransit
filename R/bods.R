@@ -9,6 +9,30 @@ bods_bulk_urls <- function() {
   )
 }
 
+#' List Available BODS Regional GTFS Feed Identifiers
+#'
+#' Returns the valid region identifiers accepted by `uk_bods_download_gtfs()` at
+#' `https://data.bus-data.dft.gov.uk/timetable/download/gtfs-file/<region>/`.
+#'
+#' @return Character vector of region slugs.
+#' @export
+uk_bods_gtfs_regions <- function() {
+  c(
+    "all",
+    "yorkshire",
+    "london",
+    "north_east",
+    "north_west",
+    "west_midlands",
+    "east_midlands",
+    "east_anglia",
+    "south_east",
+    "south_west",
+    "wales",
+    "scotland"
+  )
+}
+
 #' Inspect BODS Unauthenticated Bulk Archive Metadata
 #'
 #' Sends `HEAD` requests to the public BODS bulk download endpoints (no API key
@@ -30,7 +54,7 @@ uk_bods_bulk_info <- function(feeds = names(bods_bulk_urls())) {
     u <- unname(urls[f])
     resp <- httr2::request(u) |>
       httr2::req_method("HEAD") |>
-      httr2::req_user_agent("uktransit (https://github.com/itsleeds/uktransit)") |>
+      httr2::req_user_agent(uk_user_agent()) |>
       httr2::req_error(is_error = function(resp) FALSE) |>
       httr2::req_perform()
 
@@ -54,39 +78,64 @@ uk_bods_bulk_info <- function(feeds = names(bods_bulk_urls())) {
 #' Download a Public BODS Bulk Archive
 #'
 #' Downloads one of the unauthenticated Bus Open Data Service (BODS) bulk ZIP
-#' archives. No API key is required for bulk downloads.
+#' archives. No API key is required for bulk downloads. Handles HTTP 302
+#' redirects to signed CloudFront URLs and validates ZIP magic bytes.
 #'
 #' @param feed One of `"gtfs"`, `"timetables_txc"`, `"fares"`, `"disruptions"`,
 #'   `"avl_sirivm"`, or `"avl_gtfsrt"`.
-#' @param dest_dir Directory where the ZIP file will be saved.
+#' @param dest_dir Directory where the ZIP file will be saved. Defaults to
+#'   `uk_get_data_directory("bods")`.
 #' @param filename Optional output filename. Defaults to
 #'   `"bods_<feed>_<YYYY-MM-DD>.zip"`.
+#' @param overwrite Logical; overwrite existing non-empty file? Defaults to `FALSE`.
 #'
 #' @return Invisibly returns the path to the downloaded ZIP file.
 #' @export
 uk_bods_download_bulk <- function(
   feed = c("gtfs", "timetables_txc", "fares", "disruptions", "avl_sirivm", "avl_gtfsrt"),
-  dest_dir = tempdir(),
-  filename = NULL
+  dest_dir = uk_get_data_directory("bods"),
+  filename = NULL,
+  overwrite = FALSE
 ) {
   feed <- match.arg(feed)
   urls <- bods_bulk_urls()
   url <- unname(urls[feed])
-  fs::dir_create(dest_dir)
 
   if (is.null(filename)) {
     filename <- sprintf("bods_%s_%s.zip", feed, Sys.Date())
   }
   dest_path <- fs::path(dest_dir, filename)
+  uk_download_file(url = url, dest_path = dest_path, overwrite = overwrite, check_zip = TRUE)
+}
 
-  cli::cli_inform("Downloading BODS bulk {.val {feed}} to {.path {dest_path}}...")
-  httr2::request(url) |>
-    httr2::req_user_agent("uktransit (https://github.com/itsleeds/uktransit)") |>
-    httr2::req_perform(path = dest_path)
-
-  size_mb <- round(as.numeric(fs::file_size(dest_path)) / 1024^2, 2)
-  cli::cli_inform("Saved {.path {dest_path}} ({size_mb} MB).")
-  invisible(dest_path)
+#' Download a BODS Regional or National GTFS Archive
+#'
+#' Downloads an unauthenticated GTFS ZIP feed for `"all"` of GB or a specific
+#' region from `https://data.bus-data.dft.gov.uk/timetable/download/gtfs-file/<region>/`.
+#' Note that these streaming endpoints do not return `Content-Length` on `HEAD`.
+#'
+#' @param region One of `uk_bods_gtfs_regions()` (default `"all"`).
+#' @param dest_dir Directory where the ZIP file will be saved. Defaults to
+#'   `uk_get_data_directory("bods/gtfs")`.
+#' @param filename Optional output filename. Defaults to
+#'   `"bods_gtfs_<region>_<YYYY-MM-DD>.zip"`.
+#' @param overwrite Logical; overwrite existing non-empty file? Defaults to `FALSE`.
+#'
+#' @return Invisibly returns the path to the downloaded ZIP file.
+#' @export
+uk_bods_download_gtfs <- function(
+  region = "all",
+  dest_dir = uk_get_data_directory("bods/gtfs"),
+  filename = NULL,
+  overwrite = FALSE
+) {
+  region <- match.arg(region, choices = uk_bods_gtfs_regions())
+  url <- sprintf("https://data.bus-data.dft.gov.uk/timetable/download/gtfs-file/%s/", region)
+  if (is.null(filename)) {
+    filename <- sprintf("bods_gtfs_%s_%s.zip", region, Sys.Date())
+  }
+  dest_path <- fs::path(dest_dir, filename)
+  uk_download_file(url = url, dest_path = dest_path, overwrite = overwrite, check_zip = TRUE)
 }
 
 #' Query the Authenticated BODS REST API v1
@@ -113,7 +162,7 @@ uk_bods_api_get <- function(endpoint = "dataset", ..., api_key = Sys.getenv("BOD
   url <- sprintf("https://data.bus-data.dft.gov.uk/api/v1/%s/", sub("^/|/$", "", endpoint))
   resp <- httr2::request(url) |>
     httr2::req_url_query(api_key = api_key, ...) |>
-    httr2::req_user_agent("uktransit (https://github.com/itsleeds/uktransit)") |>
+    httr2::req_user_agent(uk_user_agent()) |>
     httr2::req_perform()
 
   ct <- httr2::resp_content_type(resp)

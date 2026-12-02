@@ -6,23 +6,28 @@
 \usage{
 uk_bods_download_bulk(
   feed = c("gtfs", "timetables_txc", "fares", "disruptions", "avl_sirivm", "avl_gtfsrt"),
-  dest_dir = tempdir(),
-  filename = NULL
+  dest_dir = uk_get_data_directory("bods"),
+  filename = NULL,
+  overwrite = FALSE
 )
 }
 \arguments{
 \item{feed}{One of \code{"gtfs"}, \code{"timetables_txc"}, \code{"fares"}, \code{"disruptions"},
 \code{"avl_sirivm"}, or \code{"avl_gtfsrt"}.}
 
-\item{dest_dir}{Directory where the ZIP file will be saved.}
+\item{dest_dir}{Directory where the ZIP file will be saved. Defaults to
+\code{uk_get_data_directory("bods")}.}
 
 \item{filename}{Optional output filename. Defaults to
 \code{"bods_<feed>_<YYYY-MM-DD>.zip"}.}
+
+\item{overwrite}{Logical; overwrite existing non-empty file? Defaults to \code{FALSE}.}
 }
 \value{
 Invisibly returns the path to the downloaded ZIP file.
 }
 \description{
 Downloads one of the unauthenticated Bus Open Data Service (BODS) bulk ZIP
-archives. No API key is required for bulk downloads.
+archives. No API key is required for bulk downloads. Handles HTTP 302
+redirects to signed CloudFront URLs and validates ZIP magic bytes.
 }

@@ -24,5 +24,5 @@ in \code{NRDP_USER} and \code{NRDP_PASS}.
 }
 \details{
 Note: NRDP accounts expire automatically if unused for more than 1 month.
-Running scheduled HASP downloads at least monthly prevents expiry.
+Running scheduled downloads at least monthly prevents expiry.
 }

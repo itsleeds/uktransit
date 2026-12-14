@@ -7,9 +7,10 @@
 uk_bods_bulk_info(feeds = names(bods_bulk_urls()))
 }
 \arguments{
-\item{feeds}{Character vector of bulk feed names. Defaults to all 6 public
+\item{feeds}{Character vector of bulk feed names. Defaults to all 9 public
 bulk feeds: \code{"gtfs"}, \code{"timetables_txc"}, \code{"fares"}, \code{"disruptions"},
-\code{"avl_sirivm"}, and \code{"avl_gtfsrt"}.}
+\code{"avl_sirivm"}, \code{"avl_gtfsrt"}, \code{"coach_txc"}, \code{"coach_atco_cif"}, and
+\code{"catalogue"}.}
 }
 \value{
 A \code{data.frame} with columns \code{feed}, \code{status}, \code{size_mb},

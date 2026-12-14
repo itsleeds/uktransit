@@ -32,7 +32,7 @@ reference:
       - uk_noc_summary
 
   - title: Bus Open Data Service (BODS)
-    desc: Public bulk TransXChange, GTFS, NeTEx fares, SIRI-SX disruptions, and authenticated BODS REST API v1.
+    desc: Public bulk TransXChange, GTFS, NeTEx fares, SIRI-SX disruptions, national coach data, data catalogue, and authenticated BODS REST API v1.
     contents:
       - uk_bods_bulk_info
       - uk_bods_download_bulk

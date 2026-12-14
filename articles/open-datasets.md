@@ -1,8 +1,9 @@
 # Importing Real UK Open Transport Datasets
 
-> Placeholder vignette: examples and plots below are generated live from
-> real UK open-licence endpoints and will be expanded as the package
-> matures.
+The examples and figures below are generated from live UK open-licence
+transport endpoints, with archived 2026-12-01 GitHub release snapshots
+as an automatic fallback when an upstream portal is temporarily
+unreachable.
 
 ## Direct Upstream Endpoints
 
@@ -53,17 +54,19 @@ naptan_file <- fetch_or_release(
 )
 stops <- readr::read_csv(naptan_file, show_col_types = FALSE)
 nrow(stops)
-#> [1] 16642
+#> [1] 16644
 
 stop_counts <- sort(table(stops$StopType))
-par(mar = c(5, 6, 3, 2))
+par(mar = c(4.4, 6.5, 3.0, 1.5), bg = "#ffffff")
 barplot(
   stop_counts,
   horiz = TRUE,
   las = 1,
-  col = "#1f77b4",
+  border = NA,
+  col = "#0f4c5c",
   xlab = "Number of stops",
-  main = "NaPTAN Stops by Type (West Yorkshire, ATCO 450)"
+  main = "NaPTAN Stops by Type (West Yorkshire, ATCO 450)",
+  panel.first = grid(nx = NULL, ny = NA, col = "#e5e7eb", lty = 1)
 )
 ```
 
@@ -72,22 +75,44 @@ barplot(
 ``` r
 
 ok <- !is.na(stops$Longitude) & !is.na(stops$Latitude)
-is_rail <- stops$StopType[ok] == "RLY"
+lon <- stops$Longitude[ok]
+lat <- stops$Latitude[ok]
+is_rail <- stops$StopType[ok] %in% c("RLY", "RSE")
+asp_wy <- 1 / cos(mean(lat) * pi / 180)
+
+par(mar = c(4.2, 4.4, 3.0, 1.2), bg = "#ffffff")
 plot(
-  stops$Longitude[ok],
-  stops$Latitude[ok],
-  pch = ".",
-  col = "#1f77b4",
-  xlab = "Longitude",
-  ylab = "Latitude",
-  main = "West Yorkshire NaPTAN Stops (Rail Stations in Red)"
+  lon[!is_rail],
+  lat[!is_rail],
+  asp = asp_wy,
+  pch = 16,
+  cex = 0.25,
+  col = grDevices::adjustcolor("#2a6f82", alpha.f = 0.28),
+  xlab = "Longitude (deg E)",
+  ylab = "Latitude (deg N)",
+  main = "West Yorkshire NaPTAN Stops by Mode",
+  las = 1,
+  bty = "l",
+  panel.first = grid(col = "#e5e7eb", lty = 1)
 )
 points(
-  stops$Longitude[ok][is_rail],
-  stops$Latitude[ok][is_rail],
-  pch = 19,
-  cex = 0.7,
-  col = "#d62728"
+  lon[is_rail],
+  lat[is_rail],
+  pch = 21,
+  cex = 0.9,
+  bg = "#d1495b",
+  col = "#ffffff",
+  lwd = 0.6
+)
+legend(
+  "topright",
+  legend = c("Bus & coach stops", "Rail entrances / stations"),
+  pch = c(16, 21),
+  pt.cex = c(0.8, 1.0),
+  col = c("#2a6f82", "#ffffff"),
+  pt.bg = c("#2a6f82", "#d1495b"),
+  bty = "n",
+  cex = 0.85
 )
 ```
 
@@ -102,6 +127,10 @@ summarise its tables:
 ``` r
 
 noc_file <- fetch_or_release(uk_noc_download(), "noc_2026-12-01.xml")
+#> Warning: Attempt 1 failed (HTTP 530.); retrying in 2.2s...
+#> Warning: Attempt 2 failed (HTTP 530.); retrying in 4.4s...
+#> Warning: Attempt 3 failed (HTTP 530.); retrying in 8.5s...
+#> Warning: Attempt 4 failed (HTTP 530.); retrying in 16.1s...
 noc_summary <- uk_noc_summary(noc_file)
 noc_summary$generation_date
 #> [1] "2026-12-01T14:36:44+00:00"
@@ -117,15 +146,17 @@ noc_summary$tables
 #> 8          PublicName    3243
 
 tbl <- noc_summary$tables[order(noc_summary$tables$records), ]
-par(mar = c(5, 11, 3, 2))
+par(mar = c(4.4, 11.0, 3.0, 1.5), bg = "#ffffff")
 barplot(
   tbl$records,
   names.arg = tbl$table,
   horiz = TRUE,
   las = 1,
-  col = "#ff7f0e",
+  border = NA,
+  col = "#d98218",
   xlab = "Record count",
-  main = "Traveline NOC XML Table Sizes"
+  main = "Traveline NOC XML Table Sizes",
+  panel.first = grid(nx = NULL, ny = NA, col = "#e5e7eb", lty = 1)
 )
 ```
 
@@ -165,6 +196,12 @@ ni_zip <- fetch_or_release(
   uk_ni_download_timetables(feeds = "rail")[["rail"]],
   "2026-12-01_nir-and-enterprise-10-sept-26.zip"
 )
+#> Warning: Attempt 1 failed (Failed to perform HTTP request. Caused by error in
+#> `curl::curl_fetch_disk()`: ! SSL connect error
+#> [83025b28472d6aa2bf5ae59f3724aa78.eu.r2.cloudflarestorage.com]: OpenSSL
+#> SSL_connect: SSL_ERROR_SYSCALL in connection to
+#> 83025b28472d6aa2bf5ae59f3724aa78.eu.r2.cloudflarestorage.com:443 ); retrying in
+#> 2.5s...
 ni_dir <- file.path(tempdir(), "ni_rail_txc")
 xml_files <- unzip(ni_zip, exdir = ni_dir)
 
@@ -173,16 +210,34 @@ ns <- xml2::xml_ns_rename(xml2::xml_ns(doc), d1 = "txc")
 lons <- as.numeric(xml2::xml_text(xml2::xml_find_all(doc, ".//txc:StopPoint//txc:Longitude", ns)))
 lats <- as.numeric(xml2::xml_text(xml2::xml_find_all(doc, ".//txc:StopPoint//txc:Latitude", ns)))
 ok_ni <- !is.na(lons) & !is.na(lats) & lons < 0 & lats > 50
+asp_ni <- 1 / cos(mean(lats[ok_ni]) * pi / 180)
 
+par(mar = c(4.2, 4.4, 3.0, 1.2), bg = "#ffffff")
 plot(
   lons[ok_ni],
   lats[ok_ni],
-  pch = 19,
-  cex = 0.7,
-  col = "#9467bd",
-  xlab = "Longitude",
-  ylab = "Latitude",
-  main = "Northern Ireland Railways and Enterprise Stops (TransXChange 2.4)"
+  asp = asp_ni,
+  pch = 21,
+  cex = 0.9,
+  bg = "#0f4c5c",
+  col = "#ffffff",
+  lwd = 0.6,
+  xlab = "Longitude (deg E)",
+  ylab = "Latitude (deg N)",
+  main = "Northern Ireland Railways & Enterprise Stops",
+  las = 1,
+  bty = "l",
+  panel.first = grid(col = "#e5e7eb", lty = 1)
+)
+legend(
+  "bottomright",
+  legend = "NIR & Enterprise rail stops",
+  pch = 21,
+  pt.cex = 1.0,
+  col = "#ffffff",
+  pt.bg = "#0f4c5c",
+  bty = "n",
+  cex = 0.85
 )
 ```
 
@@ -201,11 +256,11 @@ bods_meta <- uk_bods_bulk_info()
 bods_meta[, c("feed", "status", "size_mb", "last_modified")]
 #>             feed status size_mb                 last_modified
 #> 1           gtfs    200      NA                          <NA>
-#> 2 timetables_txc    200 2320.55 Tue, 01 Dec 2026 00:36:38 GMT
-#> 3          fares    200 2272.86 Tue, 01 Dec 2026 01:05:39 GMT
-#> 4    disruptions    200    0.24 Tue, 01 Dec 2026 16:23:27 GMT
-#> 5     avl_sirivm    200    2.40 Tue, 01 Dec 2026 16:24:20 GMT
-#> 6     avl_gtfsrt    200    1.80 Tue, 01 Dec 2026 16:24:19 GMT
+#> 2 timetables_txc    200 2541.87 Mon, 14 Dec 2026 00:32:00 GMT
+#> 3          fares    200 2155.29 Mon, 14 Dec 2026 00:34:09 GMT
+#> 4    disruptions    200    0.18 Mon, 14 Dec 2026 14:40:23 GMT
+#> 5     avl_sirivm    200    2.29 Mon, 14 Dec 2026 14:41:00 GMT
+#> 6     avl_gtfsrt    200    1.72 Mon, 14 Dec 2026 14:40:58 GMT
 
 disruptions_zip <- fetch_or_release(
   uk_bods_download_bulk("disruptions"),
@@ -213,21 +268,26 @@ disruptions_zip <- fetch_or_release(
 )
 unzip(disruptions_zip, list = TRUE)
 #>         Name  Length                Date
-#> 1 sirisx.xml 4860980 2026-12-01 16:23:00
+#> 1 sirisx.xml 3510472 2026-12-14 14:40:00
 
 known <- bods_meta[!is.na(bods_meta$size_mb) & bods_meta$size_mb > 0, ]
 known <- known[order(known$size_mb), ]
-par(mar = c(5, 9, 3, 2))
+par(mar = c(4.4, 9.5, 3.0, 1.5), bg = "#ffffff")
 barplot(
   known$size_mb,
   names.arg = known$feed,
   horiz = TRUE,
   las = 1,
   log = "x",
-  col = "#2ca02c",
+  xlim = c(0.1, 10000),
+  xaxt = "n",
+  border = NA,
+  col = "#2a6f82",
   xlab = "Archive size in MB (log scale)",
-  main = "BODS Public Bulk Archive Sizes"
+  main = "BODS Public Bulk Archive Sizes",
+  panel.first = grid(nx = NULL, ny = NA, col = "#e5e7eb", lty = 1)
 )
+axis(1, at = c(0.1, 1, 10, 100, 1000, 5000), labels = c("0.1", "1", "10", "100", "1,000", "5,000"))
 ```
 
 ![](open-datasets_files/figure-html/bods-sizes-1.png)

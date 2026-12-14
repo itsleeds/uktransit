@@ -30,5 +30,4 @@ Character string containing the `X-Auth-Token` value.
 ## Details
 
 Note: NRDP accounts expire automatically if unused for more than 1
-month. Running scheduled HASP downloads at least monthly prevents
-expiry.
+month. Running scheduled downloads at least monthly prevents expiry.

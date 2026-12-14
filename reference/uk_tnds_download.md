@@ -8,7 +8,7 @@ Downloads a named file (e.g., `"Y.zip"` for Yorkshire) from
 ``` r
 uk_tnds_download(
   remote_file,
-  dest_dir = tempdir(),
+  dest_dir = uk_get_data_directory("tnds"),
   user = Sys.getenv("TNDS_USER"),
   pass = Sys.getenv("TNDS_PASS")
 )
@@ -22,7 +22,8 @@ uk_tnds_download(
 
 - dest_dir:
 
-  Local directory to save the downloaded ZIP archive.
+  Local directory to save the downloaded ZIP archive. Defaults to
+  `uk_get_data_directory("tnds")`.
 
 - user:
 

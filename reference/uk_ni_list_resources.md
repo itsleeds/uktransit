@@ -22,9 +22,3 @@ uk_ni_list_resources(format_filter = NULL)
 A `data.frame` with columns `dataset_slug`, `dataset_title`,
 `metadata_modified`, `resource_name`, `format`, `last_modified`, and
 `url`.
-
-## Details
-
-Dynamically resolving URLs via CKAN is important because Translink keeps
-static dataset slugs (e.g., `nir20160126v2`) while changing resource
-filenames on every timetable release.

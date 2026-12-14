@@ -3,11 +3,10 @@
 `uktransit` provides programmatic access to UK public transport
 timetable, stop, operator, fare, and disruption datasets as part of the
 SCRAPE (Systematic Collection and Research of APIs for Public Evidence)
-project.
-
-> Placeholder vignette: open-data examples below run against live UK
-> endpoints; authenticated examples (TNDS and National Rail) are shown
-> as unevaluated code.
+project. The unauthenticated examples below run against live UK
+open-data endpoints (with archived release snapshots as fallback);
+authenticated examples (TNDS and National Rail) are shown as unevaluated
+code.
 
 ## Official Data Endpoints
 
@@ -79,6 +78,10 @@ head(stops[, c("ATCOCode", "CommonName", "Longitude", "Latitude", "StopType")])
 
 # 2. Traveline National Operator Codes (NOC) complete XML
 noc_path <- fetch_or_release(uk_noc_download(), "noc_2026-12-01.xml")
+#> Warning: Attempt 1 failed (HTTP 530.); retrying in 2.2s...
+#> Warning: Attempt 2 failed (HTTP 530.); retrying in 4.4s...
+#> Warning: Attempt 3 failed (HTTP 530.); retrying in 8.5s...
+#> Warning: Attempt 4 failed (HTTP 530.); retrying in 16.1s...
 noc_info <- uk_noc_summary(noc_path)
 noc_info$tables
 #>                 table records
@@ -112,11 +115,11 @@ bods_info <- uk_bods_bulk_info()
 bods_info[, c("feed", "status", "size_mb", "last_modified")]
 #>             feed status size_mb                 last_modified
 #> 1           gtfs    200      NA                          <NA>
-#> 2 timetables_txc    200 2320.55 Tue, 01 Dec 2026 00:36:38 GMT
-#> 3          fares    200 2272.86 Tue, 01 Dec 2026 01:05:39 GMT
-#> 4    disruptions    200    0.24 Tue, 01 Dec 2026 16:23:27 GMT
-#> 5     avl_sirivm    200    2.41 Tue, 01 Dec 2026 16:23:59 GMT
-#> 6     avl_gtfsrt    200    1.80 Tue, 01 Dec 2026 16:23:59 GMT
+#> 2 timetables_txc    200 2541.87 Mon, 14 Dec 2026 00:32:00 GMT
+#> 3          fares    200 2155.29 Mon, 14 Dec 2026 00:34:09 GMT
+#> 4    disruptions    200    0.18 Mon, 14 Dec 2026 14:39:22 GMT
+#> 5     avl_sirivm    200    2.29 Mon, 14 Dec 2026 14:40:01 GMT
+#> 6     avl_gtfsrt    200    1.72 Mon, 14 Dec 2026 14:39:59 GMT
 ```
 
 ## 2. Quick Visualisations
@@ -124,14 +127,45 @@ bods_info[, c("feed", "status", "size_mb", "last_modified")]
 ``` r
 
 valid_coords <- !is.na(stops$Longitude) & !is.na(stops$Latitude)
+lon <- stops$Longitude[valid_coords]
+lat <- stops$Latitude[valid_coords]
+stype <- stops$StopType[valid_coords]
+is_rail <- stype %in% c("RLY", "RSE")
+asp_wy <- 1 / cos(mean(lat) * pi / 180)
+
+par(mar = c(4.2, 4.4, 3.0, 1.2), bg = "#ffffff")
 plot(
-  stops$Longitude[valid_coords],
-  stops$Latitude[valid_coords],
-  pch = ".",
-  col = "#1f77b4",
-  xlab = "Longitude",
-  ylab = "Latitude",
-  main = "NaPTAN Stops in West Yorkshire (ATCO 450)"
+  lon[!is_rail],
+  lat[!is_rail],
+  asp = asp_wy,
+  pch = 16,
+  cex = 0.25,
+  col = grDevices::adjustcolor("#2a6f82", alpha.f = 0.28),
+  xlab = "Longitude (deg E)",
+  ylab = "Latitude (deg N)",
+  main = "NaPTAN Stops in West Yorkshire (ATCO 450)",
+  las = 1,
+  bty = "l",
+  panel.first = grid(col = "#e5e7eb", lty = 1)
+)
+points(
+  lon[is_rail],
+  lat[is_rail],
+  pch = 21,
+  cex = 0.9,
+  bg = "#d1495b",
+  col = "#ffffff",
+  lwd = 0.6
+)
+legend(
+  "topright",
+  legend = c("Bus & coach stops", "Rail entrances / stations"),
+  pch = c(16, 21),
+  pt.cex = c(0.8, 1.0),
+  col = c("#2a6f82", "#ffffff"),
+  pt.bg = c("#2a6f82", "#d1495b"),
+  bty = "n",
+  cex = 0.85
 )
 ```
 

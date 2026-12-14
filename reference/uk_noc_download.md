@@ -9,8 +9,9 @@ authentication is required.
 
 ``` r
 uk_noc_download(
-  dest_dir = tempdir(),
-  filename = sprintf("noc_%s.xml", Sys.Date())
+  dest_dir = uk_get_data_directory("noc"),
+  filename = sprintf("noc_%s.xml", Sys.Date()),
+  overwrite = FALSE
 )
 ```
 
@@ -18,11 +19,16 @@ uk_noc_download(
 
 - dest_dir:
 
-  Directory where the downloaded XML file will be saved.
+  Directory where the downloaded XML file will be saved. Defaults to
+  `uk_get_data_directory("noc")`.
 
 - filename:
 
   Optional output filename. Defaults to `"noc_<YYYY-MM-DD>.xml"`.
+
+- overwrite:
+
+  Logical; overwrite existing non-empty file? Defaults to `FALSE`.
 
 ## Value
 

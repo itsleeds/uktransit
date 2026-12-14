@@ -8,8 +8,9 @@ ZIP archive from the National Rail Data Portal using `X-Auth-Token`.
 ``` r
 uk_rail_download(
   feed = c("timetable", "fares"),
-  dest_dir = tempdir(),
-  token = NULL
+  dest_dir = uk_get_data_directory("rail"),
+  token = NULL,
+  overwrite = FALSE
 )
 ```
 
@@ -21,7 +22,8 @@ uk_rail_download(
 
 - dest_dir:
 
-  Local directory to save the downloaded ZIP archive.
+  Local directory to save the downloaded ZIP archive. Defaults to
+  `uk_get_data_directory("rail")`.
 
 - token:
 
@@ -29,6 +31,10 @@ uk_rail_download(
   [`uk_rail_authenticate()`](https://itsleeds.github.io/uktransit/reference/uk_rail_authenticate.md).
   If `NULL`, authenticates automatically using `NRDP_USER` and
   `NRDP_PASS`.
+
+- overwrite:
+
+  Logical; overwrite existing non-empty file? Defaults to `FALSE`.
 
 ## Value
 

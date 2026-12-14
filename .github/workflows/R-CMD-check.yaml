@@ -29,4 +29,4 @@ jobs:
       - uses: r-lib/actions/check-r-package@v2
         with:
           args: 'c("--no-manual")'
-          error_on: '"error"'
+          error-on: '"error"'

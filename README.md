@@ -2,6 +2,10 @@
 
 Programmatic access, archiving, and high-compression binary conversion for UK public transport timetable, reference, and longitudinal statistical datasets, developed as part of the **SCRAPE** (Systematic Collection and Research of APIs for Public Evidence) project.
 
+![UK Public Transport Stops and 75-Year Ridership Trends via uktransit](man/figures/uktransit-overview.png)
+
+*Unified stop registry (451,564 GB & NI stops) and 75-year Great Britain passenger ridership trends (1950–2025/26) built from the `uktransit` Silver DuckDB archive via `inst/scripts/make_website_figures.R`.*
+
 ## Data Directory Configuration (`stats19` Convention)
 
 Following the [`stats19`](https://docs.ropensci.org/stats19/) package pattern, `uktransit` stores downloads in a configurable persistent directory controlled by environment variables (typically set in `~/.Renviron`), falling back to `tempdir()` when unset:

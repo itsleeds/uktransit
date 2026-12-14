@@ -1,27 +1,100 @@
 url: https://itsleeds.github.io/uktransit/
 template:
   bootstrap: 5
+  light-switch: true
+  bslib:
+    primary: "#0f4c5c"
+    link-color: "#0f4c5c"
 
 home:
   title: uktransit — Programmatic Access to UK Public Transport Datasets
   description: Download and archive UK public transport timetable, stop, operator, fare, and disruption datasets (SCRAPE project).
 
 reference:
-  - title: Open Reference & Timetable Feeds (No Auth)
+  - title: Data Directory & Archiving Utilities
+    desc: Manage Bronze/Silver archive directories, manifest logs, disk usage, and HTTP download helpers.
+    contents:
+      - uk_get_data_directory
+      - uk_set_data_directory
+      - uk_get_parquet_directory
+      - uk_set_parquet_directory
+      - uk_download_file
+      - uk_manifest_log
+      - uk_disk_usage_gb
+      - uk_user_agent
+
+  - title: Reference & Stop Datasets (NaPTAN, NPTG, NOC)
+    desc: GB stop locations (NaPTAN), locality gazetteer (NPTG), and Traveline National Operator Codes (NOC).
     contents:
       - uk_naptan_download
+      - uk_nptg_download
       - uk_noc_download
       - uk_noc_summary
-      - uk_ni_list_resources
-      - uk_ni_download_timetables
+
   - title: Bus Open Data Service (BODS)
+    desc: Public bulk TransXChange, GTFS, NeTEx fares, SIRI-SX disruptions, and authenticated BODS REST API v1.
     contents:
       - uk_bods_bulk_info
       - uk_bods_download_bulk
+      - uk_bods_gtfs_regions
+      - uk_bods_download_gtfs
       - uk_bods_api_get
+
+  - title: Official National Statistics (DfT GOV.UK & ORR)
+    desc: Department for Transport (DfT) statistical series via GOV.UK and Office of Rail and Road (ORR) static tables and OpenAPI.
+    contents:
+      - uk_dft_slugs
+      - uk_govuk_list_attachments
+      - uk_govuk_download
+      - uk_orr_list_tables
+      - uk_orr_resolve_table_files
+      - uk_orr_download_table
+      - uk_orr_api_list
+      - uk_orr_api_download
+
+  - title: London & City-Regions (TfL & TfGM)
+    desc: Transport for London (TfL) S3 buckets, Syndication, London Datastore, and Transport for Greater Manchester (TfGM / GMAL).
+    contents:
+      - uk_tfl_s3_list
+      - uk_tfl_s3_download
+      - uk_tfl_syndication_download
+      - uk_london_datastore_resources
+      - uk_london_datastore_download
+      - uk_tfgm_download
+      - uk_tfgm_gmal_archive
+
+  - title: Devolved Nations (Scotland, Wales, Northern Ireland)
+    desc: Transport Scotland STS, StatsWales REST API, NISRA PxStat, and OpenDataNI Translink timetables.
+    contents:
+      - uk_scotland_sts_list
+      - uk_scotland_sts_download
+      - uk_statswales_download
+      - uk_nisra_download
+      - uk_ni_search_packages
+      - uk_ni_list_resources
+      - uk_ni_download_package
+      - uk_ni_download_timetables
+
+  - title: Historical & Academic Archives
+    desc: National Public Transport Data Repository (NPTDR 2004-2011), UK Government Web Archive, Zenodo, and Open Innovations BODS archive.
+    contents:
+      - uk_nptdr_download
+      - uk_ukgwa_mementos
+      - uk_zenodo_files
+      - uk_zenodo_download
+      - uk_datalibrary_bods_download
+
   - title: Authenticated Feeds (TNDS & National Rail)
+    desc: Traveline National Dataset (TNDS) FTP and National Rail Data Portal (NRDP) timetable and fare feeds.
     contents:
       - uk_tnds_list
       - uk_tnds_download
       - uk_rail_authenticate
       - uk_rail_download
+
+  - title: Binary GTFS-Parquet & DuckDB Utilities
+    desc: Lossless, ZSTD-compressed GTFS-to-Parquet conversion and DuckDB CLI integration.
+    contents:
+      - uk_duckdb_bin
+      - uk_gtfs_to_parquet
+      - uk_parquet_to_gtfs

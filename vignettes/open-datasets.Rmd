@@ -17,7 +17,7 @@ knitr::opts_chunk$set(
 )
 ```
 
-> Placeholder vignette: examples and plots below are generated live from real UK open-licence endpoints and will be expanded as the package matures.
+The examples and figures below are generated from live UK open-licence transport endpoints, with archived 2026-12-01 GitHub release snapshots as an automatic fallback when an upstream portal is temporarily unreachable.
 
 ## Direct Upstream Endpoints
 
@@ -57,35 +57,59 @@ stops <- readr::read_csv(naptan_file, show_col_types = FALSE)
 nrow(stops)
 
 stop_counts <- sort(table(stops$StopType))
-par(mar = c(5, 6, 3, 2))
+par(mar = c(4.4, 6.5, 3.0, 1.5), bg = "#ffffff")
 barplot(
   stop_counts,
   horiz = TRUE,
   las = 1,
-  col = "#1f77b4",
+  border = NA,
+  col = "#0f4c5c",
   xlab = "Number of stops",
-  main = "NaPTAN Stops by Type (West Yorkshire, ATCO 450)"
+  main = "NaPTAN Stops by Type (West Yorkshire, ATCO 450)",
+  panel.first = grid(nx = NULL, ny = NA, col = "#e5e7eb", lty = 1)
 )
 ```
 
-```{r naptan-map, message = FALSE}
+```{r naptan-map, message = FALSE, fig.height = 5.2}
 ok <- !is.na(stops$Longitude) & !is.na(stops$Latitude)
-is_rail <- stops$StopType[ok] == "RLY"
+lon <- stops$Longitude[ok]
+lat <- stops$Latitude[ok]
+is_rail <- stops$StopType[ok] %in% c("RLY", "RSE")
+asp_wy <- 1 / cos(mean(lat) * pi / 180)
+
+par(mar = c(4.2, 4.4, 3.0, 1.2), bg = "#ffffff")
 plot(
-  stops$Longitude[ok],
-  stops$Latitude[ok],
-  pch = ".",
-  col = "#1f77b4",
-  xlab = "Longitude",
-  ylab = "Latitude",
-  main = "West Yorkshire NaPTAN Stops (Rail Stations in Red)"
+  lon[!is_rail],
+  lat[!is_rail],
+  asp = asp_wy,
+  pch = 16,
+  cex = 0.25,
+  col = grDevices::adjustcolor("#2a6f82", alpha.f = 0.28),
+  xlab = "Longitude (deg E)",
+  ylab = "Latitude (deg N)",
+  main = "West Yorkshire NaPTAN Stops by Mode",
+  las = 1,
+  bty = "l",
+  panel.first = grid(col = "#e5e7eb", lty = 1)
 )
 points(
-  stops$Longitude[ok][is_rail],
-  stops$Latitude[ok][is_rail],
-  pch = 19,
-  cex = 0.7,
-  col = "#d62728"
+  lon[is_rail],
+  lat[is_rail],
+  pch = 21,
+  cex = 0.9,
+  bg = "#d1495b",
+  col = "#ffffff",
+  lwd = 0.6
+)
+legend(
+  "topright",
+  legend = c("Bus & coach stops", "Rail entrances / stations"),
+  pch = c(16, 21),
+  pt.cex = c(0.8, 1.0),
+  col = c("#2a6f82", "#ffffff"),
+  pt.bg = c("#2a6f82", "#d1495b"),
+  bty = "n",
+  cex = 0.85
 )
 ```
 
@@ -100,15 +124,17 @@ noc_summary$generation_date
 noc_summary$tables
 
 tbl <- noc_summary$tables[order(noc_summary$tables$records), ]
-par(mar = c(5, 11, 3, 2))
+par(mar = c(4.4, 11.0, 3.0, 1.5), bg = "#ffffff")
 barplot(
   tbl$records,
   names.arg = tbl$table,
   horiz = TRUE,
   las = 1,
-  col = "#ff7f0e",
+  border = NA,
+  col = "#d98218",
   xlab = "Record count",
-  main = "Traveline NOC XML Table Sizes"
+  main = "Traveline NOC XML Table Sizes",
+  panel.first = grid(nx = NULL, ny = NA, col = "#e5e7eb", lty = 1)
 )
 ```
 
@@ -132,16 +158,34 @@ ns <- xml2::xml_ns_rename(xml2::xml_ns(doc), d1 = "txc")
 lons <- as.numeric(xml2::xml_text(xml2::xml_find_all(doc, ".//txc:StopPoint//txc:Longitude", ns)))
 lats <- as.numeric(xml2::xml_text(xml2::xml_find_all(doc, ".//txc:StopPoint//txc:Latitude", ns)))
 ok_ni <- !is.na(lons) & !is.na(lats) & lons < 0 & lats > 50
+asp_ni <- 1 / cos(mean(lats[ok_ni]) * pi / 180)
 
+par(mar = c(4.2, 4.4, 3.0, 1.2), bg = "#ffffff")
 plot(
   lons[ok_ni],
   lats[ok_ni],
-  pch = 19,
-  cex = 0.7,
-  col = "#9467bd",
-  xlab = "Longitude",
-  ylab = "Latitude",
-  main = "Northern Ireland Railways and Enterprise Stops (TransXChange 2.4)"
+  asp = asp_ni,
+  pch = 21,
+  cex = 0.9,
+  bg = "#0f4c5c",
+  col = "#ffffff",
+  lwd = 0.6,
+  xlab = "Longitude (deg E)",
+  ylab = "Latitude (deg N)",
+  main = "Northern Ireland Railways & Enterprise Stops",
+  las = 1,
+  bty = "l",
+  panel.first = grid(col = "#e5e7eb", lty = 1)
+)
+legend(
+  "bottomright",
+  legend = "NIR & Enterprise rail stops",
+  pch = 21,
+  pt.cex = 1.0,
+  col = "#ffffff",
+  pt.bg = "#0f4c5c",
+  bty = "n",
+  cex = 0.85
 )
 ```
 
@@ -161,15 +205,20 @@ unzip(disruptions_zip, list = TRUE)
 
 known <- bods_meta[!is.na(bods_meta$size_mb) & bods_meta$size_mb > 0, ]
 known <- known[order(known$size_mb), ]
-par(mar = c(5, 9, 3, 2))
+par(mar = c(4.4, 9.5, 3.0, 1.5), bg = "#ffffff")
 barplot(
   known$size_mb,
   names.arg = known$feed,
   horiz = TRUE,
   las = 1,
   log = "x",
-  col = "#2ca02c",
+  xlim = c(0.1, 10000),
+  xaxt = "n",
+  border = NA,
+  col = "#2a6f82",
   xlab = "Archive size in MB (log scale)",
-  main = "BODS Public Bulk Archive Sizes"
+  main = "BODS Public Bulk Archive Sizes",
+  panel.first = grid(nx = NULL, ny = NA, col = "#e5e7eb", lty = 1)
 )
+axis(1, at = c(0.1, 1, 10, 100, 1000, 5000), labels = c("0.1", "1", "10", "100", "1,000", "5,000"))
 ```

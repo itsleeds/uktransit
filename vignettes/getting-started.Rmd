@@ -17,9 +17,7 @@ knitr::opts_chunk$set(
 )
 ```
 
-`uktransit` provides programmatic access to UK public transport timetable, stop, operator, fare, and disruption datasets as part of the SCRAPE (Systematic Collection and Research of APIs for Public Evidence) project.
-
-> Placeholder vignette: open-data examples below run against live UK endpoints; authenticated examples (TNDS and National Rail) are shown as unevaluated code.
+`uktransit` provides programmatic access to UK public transport timetable, stop, operator, fare, and disruption datasets as part of the SCRAPE (Systematic Collection and Research of APIs for Public Evidence) project. The unauthenticated examples below run against live UK open-data endpoints (with archived release snapshots as fallback); authenticated examples (TNDS and National Rail) are shown as unevaluated code.
 
 ## Official Data Endpoints
 
@@ -82,16 +80,47 @@ bods_info[, c("feed", "status", "size_mb", "last_modified")]
 
 ## 2. Quick Visualisations
 
-```{r quick-plots, message = FALSE}
+```{r quick-plots, message = FALSE, fig.height = 5.2}
 valid_coords <- !is.na(stops$Longitude) & !is.na(stops$Latitude)
+lon <- stops$Longitude[valid_coords]
+lat <- stops$Latitude[valid_coords]
+stype <- stops$StopType[valid_coords]
+is_rail <- stype %in% c("RLY", "RSE")
+asp_wy <- 1 / cos(mean(lat) * pi / 180)
+
+par(mar = c(4.2, 4.4, 3.0, 1.2), bg = "#ffffff")
 plot(
-  stops$Longitude[valid_coords],
-  stops$Latitude[valid_coords],
-  pch = ".",
-  col = "#1f77b4",
-  xlab = "Longitude",
-  ylab = "Latitude",
-  main = "NaPTAN Stops in West Yorkshire (ATCO 450)"
+  lon[!is_rail],
+  lat[!is_rail],
+  asp = asp_wy,
+  pch = 16,
+  cex = 0.25,
+  col = grDevices::adjustcolor("#2a6f82", alpha.f = 0.28),
+  xlab = "Longitude (deg E)",
+  ylab = "Latitude (deg N)",
+  main = "NaPTAN Stops in West Yorkshire (ATCO 450)",
+  las = 1,
+  bty = "l",
+  panel.first = grid(col = "#e5e7eb", lty = 1)
+)
+points(
+  lon[is_rail],
+  lat[is_rail],
+  pch = 21,
+  cex = 0.9,
+  bg = "#d1495b",
+  col = "#ffffff",
+  lwd = 0.6
+)
+legend(
+  "topright",
+  legend = c("Bus & coach stops", "Rail entrances / stations"),
+  pch = c(16, 21),
+  pt.cex = c(0.8, 1.0),
+  col = c("#2a6f82", "#ffffff"),
+  pt.bg = c("#2a6f82", "#d1495b"),
+  bty = "n",
+  cex = 0.85
 )
 ```
 

@@ -6,3 +6,4 @@
 ^\.github$
 ^_pkgdown\.yml$
 ^docs$
+^inst/scripts/__pycache__$

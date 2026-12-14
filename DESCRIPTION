@@ -23,12 +23,12 @@ Imports:
     fs,
     httr2,
     jsonlite,
-    readr,
     tools,
     utils,
     xml2
 Suggests:
     knitr,
+    readr,
     rmarkdown,
     testthat (>= 3.0.0),
     UK2GTFS

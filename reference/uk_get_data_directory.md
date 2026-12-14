@@ -26,7 +26,7 @@ Character string path to the data directory (or subdirectory).
 
 ``` r
 uk_get_data_directory()
-#> [1] "/tmp/RtmpMStKA0"
+#> [1] "/tmp/RtmpaoXxuG"
 uk_get_data_directory("naptan")
-#> [1] "/tmp/RtmpMStKA0/naptan"
+#> [1] "/tmp/RtmpaoXxuG/naptan"
 ```

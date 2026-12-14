@@ -196,12 +196,6 @@ ni_zip <- fetch_or_release(
   uk_ni_download_timetables(feeds = "rail")[["rail"]],
   "2026-12-01_nir-and-enterprise-10-sept-26.zip"
 )
-#> Warning: Attempt 1 failed (Failed to perform HTTP request. Caused by error in
-#> `curl::curl_fetch_disk()`: ! SSL connect error
-#> [83025b28472d6aa2bf5ae59f3724aa78.eu.r2.cloudflarestorage.com]: OpenSSL
-#> SSL_connect: SSL_ERROR_SYSCALL in connection to
-#> 83025b28472d6aa2bf5ae59f3724aa78.eu.r2.cloudflarestorage.com:443 ); retrying in
-#> 2.5s...
 ni_dir <- file.path(tempdir(), "ni_rail_txc")
 xml_files <- unzip(ni_zip, exdir = ni_dir)
 
@@ -258,9 +252,9 @@ bods_meta[, c("feed", "status", "size_mb", "last_modified")]
 #> 1           gtfs    200      NA                          <NA>
 #> 2 timetables_txc    200 2541.87 Mon, 14 Dec 2026 00:32:00 GMT
 #> 3          fares    200 2155.29 Mon, 14 Dec 2026 00:34:09 GMT
-#> 4    disruptions    200    0.18 Mon, 14 Dec 2026 14:40:23 GMT
-#> 5     avl_sirivm    200    2.29 Mon, 14 Dec 2026 14:41:00 GMT
-#> 6     avl_gtfsrt    200    1.72 Mon, 14 Dec 2026 14:40:58 GMT
+#> 4    disruptions    200    0.18 Mon, 14 Dec 2026 14:45:23 GMT
+#> 5     avl_sirivm    200    2.29 Mon, 14 Dec 2026 14:45:40 GMT
+#> 6     avl_gtfsrt    200    1.73 Mon, 14 Dec 2026 14:45:38 GMT
 
 disruptions_zip <- fetch_or_release(
   uk_bods_download_bulk("disruptions"),
@@ -268,7 +262,7 @@ disruptions_zip <- fetch_or_release(
 )
 unzip(disruptions_zip, list = TRUE)
 #>         Name  Length                Date
-#> 1 sirisx.xml 3510472 2026-12-14 14:40:00
+#> 1 sirisx.xml 3510472 2026-12-14 14:45:00
 
 known <- bods_meta[!is.na(bods_meta$size_mb) & bods_meta$size_mb > 0, ]
 known <- known[order(known$size_mb), ]

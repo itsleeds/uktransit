@@ -117,9 +117,9 @@ bods_info[, c("feed", "status", "size_mb", "last_modified")]
 #> 1           gtfs    200      NA                          <NA>
 #> 2 timetables_txc    200 2541.87 Mon, 14 Dec 2026 00:32:00 GMT
 #> 3          fares    200 2155.29 Mon, 14 Dec 2026 00:34:09 GMT
-#> 4    disruptions    200    0.18 Mon, 14 Dec 2026 14:39:22 GMT
-#> 5     avl_sirivm    200    2.29 Mon, 14 Dec 2026 14:40:01 GMT
-#> 6     avl_gtfsrt    200    1.72 Mon, 14 Dec 2026 14:39:59 GMT
+#> 4    disruptions    200    0.18 Mon, 14 Dec 2026 14:44:23 GMT
+#> 5     avl_sirivm    200    2.29 Mon, 14 Dec 2026 14:45:00 GMT
+#> 6     avl_gtfsrt    200    1.73 Mon, 14 Dec 2026 14:44:58 GMT
 ```
 
 ## 2. Quick Visualisations

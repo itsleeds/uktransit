@@ -254,12 +254,6 @@ embedded station coordinates:</p>
 <span>  <span class="fu"><a href="../reference/uk_ni_download_timetables.html">uk_ni_download_timetables</a></span><span class="op">(</span>feeds <span class="op">=</span> <span class="st">"rail"</span><span class="op">)</span><span class="op">[[</span><span class="st">"rail"</span><span class="op">]</span><span class="op">]</span>,</span>
 <span>  <span class="st">"2026-12-01_nir-and-enterprise-10-sept-26.zip"</span></span>
 <span><span class="op">)</span></span>
-<span><span class="co">#&gt; Warning: Attempt 1 failed (Failed to perform HTTP request. <span style="font-weight: bold;">Caused by error in</span></span></span>
-<span><span class="co">#&gt; <span style="font-weight: bold;">`curl::curl_fetch_disk()`:</span> <span style="color: #BBBB00;">!</span> SSL connect error</span></span>
-<span><span class="co">#&gt; [83025b28472d6aa2bf5ae59f3724aa78.eu.r2.cloudflarestorage.com]: OpenSSL</span></span>
-<span><span class="co">#&gt; SSL_connect: SSL_ERROR_SYSCALL in connection to</span></span>
-<span><span class="co">#&gt; 83025b28472d6aa2bf5ae59f3724aa78.eu.r2.cloudflarestorage.com:443 ); retrying in</span></span>
-<span><span class="co">#&gt; 2.5s...</span></span>
 <span><span class="va">ni_dir</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/file.path.html" class="external-link">file.path</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/tempfile.html" class="external-link">tempdir</a></span><span class="op">(</span><span class="op">)</span>, <span class="st">"ni_rail_txc"</span><span class="op">)</span></span>
 <span><span class="va">xml_files</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/utils/unzip.html" class="external-link">unzip</a></span><span class="op">(</span><span class="va">ni_zip</span>, exdir <span class="op">=</span> <span class="va">ni_dir</span><span class="op">)</span></span>
 <span></span>
@@ -314,9 +308,9 @@ via <code>HEAD</code> requests before downloading:</p>
 <span><span class="co">#&gt; 1           gtfs    200      NA                          &lt;NA&gt;</span></span>
 <span><span class="co">#&gt; 2 timetables_txc    200 2541.87 Mon, 14 Dec 2026 00:32:00 GMT</span></span>
 <span><span class="co">#&gt; 3          fares    200 2155.29 Mon, 14 Dec 2026 00:34:09 GMT</span></span>
-<span><span class="co">#&gt; 4    disruptions    200    0.18 Mon, 14 Dec 2026 14:40:23 GMT</span></span>
-<span><span class="co">#&gt; 5     avl_sirivm    200    2.29 Mon, 14 Dec 2026 14:41:00 GMT</span></span>
-<span><span class="co">#&gt; 6     avl_gtfsrt    200    1.72 Mon, 14 Dec 2026 14:40:58 GMT</span></span>
+<span><span class="co">#&gt; 4    disruptions    200    0.18 Mon, 14 Dec 2026 14:45:23 GMT</span></span>
+<span><span class="co">#&gt; 5     avl_sirivm    200    2.29 Mon, 14 Dec 2026 14:45:40 GMT</span></span>
+<span><span class="co">#&gt; 6     avl_gtfsrt    200    1.73 Mon, 14 Dec 2026 14:45:38 GMT</span></span>
 <span></span>
 <span><span class="va">disruptions_zip</span> <span class="op">&lt;-</span> <span class="fu">fetch_or_release</span><span class="op">(</span></span>
 <span>  <span class="fu"><a href="../reference/uk_bods_download_bulk.html">uk_bods_download_bulk</a></span><span class="op">(</span><span class="st">"disruptions"</span><span class="op">)</span>,</span>
@@ -324,7 +318,7 @@ via <code>HEAD</code> requests before downloading:</p>
 <span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/utils/unzip.html" class="external-link">unzip</a></span><span class="op">(</span><span class="va">disruptions_zip</span>, list <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
 <span><span class="co">#&gt;         Name  Length                Date</span></span>
-<span><span class="co">#&gt; 1 sirisx.xml 3510472 2026-12-14 14:40:00</span></span>
+<span><span class="co">#&gt; 1 sirisx.xml 3510472 2026-12-14 14:45:00</span></span>
 <span></span>
 <span><span class="va">known</span> <span class="op">&lt;-</span> <span class="va">bods_meta</span><span class="op">[</span><span class="op">!</span><span class="fu"><a href="https://rdrr.io/r/base/NA.html" class="external-link">is.na</a></span><span class="op">(</span><span class="va">bods_meta</span><span class="op">$</span><span class="va">size_mb</span><span class="op">)</span> <span class="op">&amp;</span> <span class="va">bods_meta</span><span class="op">$</span><span class="va">size_mb</span> <span class="op">&gt;</span> <span class="fl">0</span>, <span class="op">]</span></span>
 <span><span class="va">known</span> <span class="op">&lt;-</span> <span class="va">known</span><span class="op">[</span><span class="fu"><a href="https://rdrr.io/r/base/order.html" class="external-link">order</a></span><span class="op">(</span><span class="va">known</span><span class="op">$</span><span class="va">size_mb</span><span class="op">)</span>, <span class="op">]</span></span>

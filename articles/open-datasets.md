@@ -127,23 +127,19 @@ summarise its tables:
 ``` r
 
 noc_file <- fetch_or_release(uk_noc_download(), "noc_2026-12-01.xml")
-#> Warning: Attempt 1 failed (HTTP 530.); retrying in 2.2s...
-#> Warning: Attempt 2 failed (HTTP 530.); retrying in 4.4s...
-#> Warning: Attempt 3 failed (HTTP 530.); retrying in 8.5s...
-#> Warning: Attempt 4 failed (HTTP 530.); retrying in 16.1s...
 noc_summary <- uk_noc_summary(noc_file)
 noc_summary$generation_date
-#> [1] "2026-12-01T14:36:44+00:00"
+#> [1] "2026-12-16T14:45:16+00:00"
 noc_summary$tables
 #>                 table records
 #> 1           DataOwner       1
 #> 2              Groups      93
 #> 3             Licence    2054
-#> 4 ManagementDivisions    3063
-#> 5            NOCTable    3286
-#> 6            NOCLines    3546
-#> 7           Operators    3137
-#> 8          PublicName    3243
+#> 4 ManagementDivisions    3064
+#> 5            NOCTable    3287
+#> 6            NOCLines    3547
+#> 7           Operators    3138
+#> 8          PublicName    3244
 
 tbl <- noc_summary$tables[order(noc_summary$tables$records), ]
 par(mar = c(4.4, 11.0, 3.0, 1.5), bg = "#ffffff")
@@ -250,11 +246,11 @@ bods_meta <- uk_bods_bulk_info()
 bods_meta[, c("feed", "status", "size_mb", "last_modified")]
 #>             feed status size_mb                 last_modified
 #> 1           gtfs    200      NA                          <NA>
-#> 2 timetables_txc    200 2541.87 Mon, 14 Dec 2026 00:32:00 GMT
-#> 3          fares    200 2155.29 Mon, 14 Dec 2026 00:34:09 GMT
-#> 4    disruptions    200    0.18 Mon, 14 Dec 2026 14:45:23 GMT
-#> 5     avl_sirivm    200    2.29 Mon, 14 Dec 2026 14:45:40 GMT
-#> 6     avl_gtfsrt    200    1.73 Mon, 14 Dec 2026 14:45:38 GMT
+#> 2 timetables_txc    200 2105.28 Wed, 16 Dec 2026 00:31:52 GMT
+#> 3          fares    200 2320.24 Wed, 16 Dec 2026 00:34:01 GMT
+#> 4    disruptions    200    0.19 Wed, 16 Dec 2026 14:45:30 GMT
+#> 5     avl_sirivm    200    2.41 Wed, 16 Dec 2026 14:46:00 GMT
+#> 6     avl_gtfsrt    200    1.81 Wed, 16 Dec 2026 14:45:58 GMT
 
 disruptions_zip <- fetch_or_release(
   uk_bods_download_bulk("disruptions"),
@@ -262,7 +258,7 @@ disruptions_zip <- fetch_or_release(
 )
 unzip(disruptions_zip, list = TRUE)
 #>         Name  Length                Date
-#> 1 sirisx.xml 3510472 2026-12-14 14:45:00
+#> 1 sirisx.xml 3728404 2026-12-16 14:45:00
 
 known <- bods_meta[!is.na(bods_meta$size_mb) & bods_meta$size_mb > 0, ]
 known <- known[order(known$size_mb), ]

@@ -9,7 +9,7 @@
 ## Citation
 
 Source:
-[`DESCRIPTION`](https://github.com/itsleeds/uktransit/blob/main/DESCRIPTION)
+[`DESCRIPTION`](https://github.com/itsleeds/uktransit/blob/historic-rail-osm-2026-12-16/DESCRIPTION)
 
 Lovelace R, Morgan M (2026). *uktransit: Programmatic Access to UK
 Public Transport Datasets*. R package version 0.0.0.9000,

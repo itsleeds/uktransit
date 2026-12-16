@@ -78,21 +78,17 @@ head(stops[, c("ATCOCode", "CommonName", "Longitude", "Latitude", "StopType")])
 
 # 2. Traveline National Operator Codes (NOC) complete XML
 noc_path <- fetch_or_release(uk_noc_download(), "noc_2026-12-01.xml")
-#> Warning: Attempt 1 failed (HTTP 530.); retrying in 2.2s...
-#> Warning: Attempt 2 failed (HTTP 530.); retrying in 4.4s...
-#> Warning: Attempt 3 failed (HTTP 530.); retrying in 8.5s...
-#> Warning: Attempt 4 failed (HTTP 530.); retrying in 16.1s...
 noc_info <- uk_noc_summary(noc_path)
 noc_info$tables
 #>                 table records
 #> 1           DataOwner       1
 #> 2              Groups      93
 #> 3             Licence    2054
-#> 4 ManagementDivisions    3063
-#> 5            NOCTable    3286
-#> 6            NOCLines    3546
-#> 7           Operators    3137
-#> 8          PublicName    3243
+#> 4 ManagementDivisions    3064
+#> 5            NOCTable    3287
+#> 6            NOCLines    3547
+#> 7           Operators    3138
+#> 8          PublicName    3244
 
 # 3. Northern Ireland (Translink / OpenDataNI) timetables via CKAN
 ni_res <- tryCatch(uk_ni_list_resources(format_filter = "ZIP"), error = function(e) NULL)
@@ -115,11 +111,11 @@ bods_info <- uk_bods_bulk_info()
 bods_info[, c("feed", "status", "size_mb", "last_modified")]
 #>             feed status size_mb                 last_modified
 #> 1           gtfs    200      NA                          <NA>
-#> 2 timetables_txc    200 2541.87 Mon, 14 Dec 2026 00:32:00 GMT
-#> 3          fares    200 2155.29 Mon, 14 Dec 2026 00:34:09 GMT
-#> 4    disruptions    200    0.18 Mon, 14 Dec 2026 14:44:23 GMT
-#> 5     avl_sirivm    200    2.29 Mon, 14 Dec 2026 14:45:00 GMT
-#> 6     avl_gtfsrt    200    1.73 Mon, 14 Dec 2026 14:44:58 GMT
+#> 2 timetables_txc    200 2105.28 Wed, 16 Dec 2026 00:31:52 GMT
+#> 3          fares    200 2320.24 Wed, 16 Dec 2026 00:34:01 GMT
+#> 4    disruptions    200    0.19 Wed, 16 Dec 2026 14:44:30 GMT
+#> 5     avl_sirivm    200    2.40 Wed, 16 Dec 2026 14:45:20 GMT
+#> 6     avl_gtfsrt    200    1.81 Wed, 16 Dec 2026 14:45:18 GMT
 ```
 
 ## 2. Quick Visualisations

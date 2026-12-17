@@ -30,6 +30,9 @@ Each example below links to the live external dataset hosted outside GitHub:
 - BODS public bulk timetables (TransXChange): <https://data.bus-data.dft.gov.uk/timetable/download/bulk_archive>
 - BODS public bulk fares (NeTEx): <https://data.bus-data.dft.gov.uk/fares/download/bulk_archive>
 - BODS public bulk disruptions (SIRI-SX): <https://data.bus-data.dft.gov.uk/disruptions/download/bulk_archive>
+- BODS public coach data (TransXChange 2.4 PTI): <https://coach.bus-data.dft.gov.uk/TxC-2.4.zip>
+- BODS public coach data (ATCO-CIF): <https://coach.bus-data.dft.gov.uk/ATCO-CIF.zip>
+- BODS data catalogue (CSV metadata archive): <https://data.bus-data.dft.gov.uk/catalogue/>
 
 For reproducible offline snapshots from 2026-12-01, matching files are also archived at <https://github.com/itsleeds/uktransit/releases/tag/data-2026-12-01>.
 
@@ -191,7 +194,7 @@ legend(
 
 ## Example 4: BODS Public Bulk Archives (Timetables, Fares, and Disruptions)
 
-BODS publishes six unauthenticated bulk ZIP archives at <https://data.bus-data.dft.gov.uk/>. Because `timetables_txc` (around 2.3 GB) and `fares` (around 2.3 GB, NeTEx XML) are large daily archives, inspect metadata via `HEAD` requests before downloading:
+BODS publishes nine unauthenticated bulk ZIP archives at <https://data.bus-data.dft.gov.uk/>. Because `timetables_txc` (around 2.3 GB) and `fares` (around 2.3 GB, NeTEx XML) are large daily archives, inspect metadata via `HEAD` requests before downloading:
 
 ```{r bods-sizes, message = FALSE}
 bods_meta <- uk_bods_bulk_info()

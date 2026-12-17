@@ -215,7 +215,7 @@ if ("B" %in% phases) {
   run_safe("nptg", "csv", "https://naptan.api.dft.gov.uk/v1/nptg/localities", uk_nptg_download("csv"))
   run_safe("noc", "xml", "https://www.travelinedata.org.uk/noc/api/1.0/nocrecords.xml", uk_noc_download())
 
-  for (bf in c("gtfs", "timetables_txc", "fares", "disruptions", "avl_sirivm", "avl_gtfsrt")) {
+  for (bf in c("gtfs", "timetables_txc", "fares", "disruptions", "avl_sirivm", "avl_gtfsrt", "coach_txc", "coach_atco_cif", "catalogue")) {
     run_safe("bods_bulk", bf, paste0("bods:", bf), uk_bods_download_bulk(bf))
   }
   for (reg in setdiff(uk_bods_gtfs_regions(), "all")) {

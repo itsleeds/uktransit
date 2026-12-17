@@ -232,7 +232,7 @@ md_lines <- c(
 )
 for (i in seq_len(nrow(df))) {
   r <- df[i, ]
-  fmt_n <- function(v) if (is.na(v)) "—" else format(v, big.mark = ",")
+  fmt_n <- function(v) if (is.na(v)) "-" else format(v, big.mark = ",")
   md_lines <- c(md_lines, sprintf(
     "| %s | %s | %s | %.2f | %.2fx | %.2fx | %s | %s | %s | %s | %s |",
     r$feed, format(r$stop_times_rows, big.mark = ","), r$format, r$size_mb,

@@ -10,8 +10,8 @@ Programmatic access, archiving, and high-compression binary conversion for UK pu
 
 Following the [`stats19`](https://docs.ropensci.org/stats19/) package pattern, `uktransit` stores downloads in a configurable persistent directory controlled by environment variables (typically set in `~/.Renviron`), falling back to `tempdir()` when unset:
 
-- `UKTRANSIT_DATA_DIRECTORY` — Bronze raw archive root (read/set via `uk_get_data_directory()` and `uk_set_data_directory()`).
-- `UKTRANSIT_PARQUET_DIRECTORY` — Silver Parquet / DuckDB root (read/set via `uk_get_parquet_directory()` and `uk_set_parquet_directory()`).
+- `UKTRANSIT_DATA_DIRECTORY`: Bronze raw archive root (read/set via `uk_get_data_directory()` and `uk_set_data_directory()`).
+- `UKTRANSIT_PARQUET_DIRECTORY`: Silver Parquet / DuckDB root (read/set via `uk_get_parquet_directory()` and `uk_set_parquet_directory()`).
 
 ```r
 # Inspect or set paths for the current session
@@ -23,14 +23,17 @@ uk_set_parquet_directory("/data/silver/uktransit")
 ## Supported Data Sources
 
 ### Unauthenticated Open Feeds & Longitudinal Archives
-- **NaPTAN & NPTG** (`uk_naptan_download()`, `uk_nptg_download()`) — GB stop locations and localities gazetteer.
-- **NOC** (`uk_noc_download()`, `uk_noc_summary()`) — Traveline National Operator Codes XML database.
-- **BODS** (`uk_bods_bulk_info()`, `uk_bods_download_bulk()`, `uk_bods_download_gtfs()`) — public bulk TransXChange, GTFS (national & regional), national coach (in TransXChange and ATCO-CIF), NeTEx fares, SIRI-SX disruptions, SIRI-VM, GTFS-RT feeds, and BODS data catalogue downloads.
-- **DfT Official Statistics via GOV.UK Content API** (`uk_dft_slugs()`, `uk_govuk_list_attachments()`, `uk_govuk_download()`) — `BUS01`–`BUS11` (from 1950), `LRT` (from 1983/84), `TSGB` (from 1950/52), `RAI01`–`RAI02` (from 1900), `NTS`, `JTS`, `Connectivity`, and `SPAS` domestic ferries.
-- **ORR Data Portal & OpenAPI v1** (`uk_orr_list_tables()`, `uk_orr_download_table()`, `uk_orr_api_list()`, `uk_orr_api_download()`) — 119 static tables (patronage from 1872, station usage from 1997–98, LA-to-LA OD matrix, fares, finance, infrastructure) and 31 periodic API tables (station-level punctuality and delay causes).
-- **TfL & London Datastore** (`uk_tfl_s3_list()`, `uk_tfl_s3_download()`, `uk_london_datastore_resources()`, `uk_london_datastore_download()`, `uk_tfl_syndication_download()`) — `NUMBAT` (2016–2025), `BUSTO` (2023–2026), daily `StationFootfall` (2019–2026), `Annual Station Counts` (2007–2025), `RODS`, London Datastore packages, and TfL Journey Planner timetables.
-- **Devolved Nations & City-Regions** — Transport Scotland *Scottish Transport Statistics* (`uk_scotland_sts_list()`, `uk_scotland_sts_download()`), StatsWales REST API v1 (`uk_statswales_download()`), NISRA PxStat API (`uk_nisra_download()`), OpenDataNI (`uk_ni_search_packages()`, `uk_ni_download_package()`, `uk_ni_download_timetables()`), and TfGM + GMAL 2014–2026 archive (`uk_tfgm_download()`, `uk_tfgm_gmal_archive()`).
-- **Historical & Academic Archives** — **NPTDR 2004–2011** (`uk_nptdr_download()`), UK Government Web Archive mementos (`uk_ukgwa_mementos()`), Zenodo deposits (`uk_zenodo_files()`, `uk_zenodo_download()`), and Open Innovations daily BODS archive (`uk_datalibrary_bods_download()`).
+- **NaPTAN & NPTG** (`uk_naptan_download()`, `uk_nptg_download()`): GB stop locations and localities gazetteer.
+- **NOC** (`uk_noc_download()`, `uk_noc_summary()`): Traveline National Operator Codes XML database.
+- **BODS** (`uk_bods_bulk_info()`, `uk_bods_download_bulk()`, `uk_bods_download_gtfs()`): public bulk TransXChange, GTFS (national & regional), national coach (in TransXChange and ATCO-CIF), NeTEx fares, SIRI-SX disruptions, SIRI-VM, GTFS-RT feeds, and BODS data catalogue downloads.
+- **DfT Official Statistics via GOV.UK Content API** (`uk_dft_slugs()`, `uk_govuk_list_attachments()`, `uk_govuk_download()`): `BUS01`–`BUS11` (from 1950), `LRT` (from 1983/84), `TSGB` (from 1950/52), `RAI01`–`RAI02` (from 1900), `NTS`, `JTS`, `Connectivity`, and `SPAS` domestic ferries.
+- **ORR Data Portal & OpenAPI v1** (`uk_orr_list_tables()`, `uk_orr_download_table()`, `uk_orr_api_list()`, `uk_orr_api_download()`): 119 static tables (patronage from 1872, station usage from 1997–98, LA-to-LA OD matrix, fares, finance, infrastructure) and 31 periodic API tables (station-level punctuality and delay causes).
+- **TfL & London Datastore** (`uk_tfl_s3_list()`, `uk_tfl_s3_download()`, `uk_london_datastore_resources()`, `uk_london_datastore_download()`, `uk_tfl_syndication_download()`): `NUMBAT` (2016–2025), `BUSTO` (2023–2026), daily `StationFootfall` (2019–2026), `Annual Station Counts` (2007–2025), `RODS`, London Datastore packages, and TfL Journey Planner timetables.
+- **Devolved Nations & City-Regions**: Transport Scotland *Scottish Transport Statistics* (`uk_scotland_sts_list()`, `uk_scotland_sts_download()`), StatsWales REST API v1 (`uk_statswales_download()`), NISRA PxStat API (`uk_nisra_download()`), and TfGM + GMAL 2014–2026 archive (`uk_tfgm_download()`, `uk_tfgm_gmal_archive()`).
+- **Historical & Academic Archives**: **NPTDR 2004–2011** (`uk_nptdr_download()`), UK Government Web Archive mementos (`uk_ukgwa_mementos()`), Zenodo deposits (`uk_zenodo_files()`, `uk_zenodo_download()`), and Open Innovations daily BODS archive (`uk_datalibrary_bods_download()`).
+
+### Optional / Experimental Feeds
+- **Northern Ireland (Translink / OpenDataNI, experimental)** (`uk_ni_search_packages()`, `uk_ni_list_resources()`, `uk_ni_download_package()`, `uk_ni_download_timetables()`): optional support for OpenDataNI CKAN stop and timetable feeds. Upstream Translink timetable ZIP hosts may enforce Cloudflare WAF / HTTP 403 checks on automated clients, and feed filenames/update schedules vary.
 
 ### Credential-Authenticated Feeds (Optional `.Renviron`)
 - **BODS REST API v1** (`uk_bods_api_get()`, `BODS_API_KEY`)

@@ -268,7 +268,7 @@ p_demand <- ggplot(demand_raw, aes(x = year_start, y = journeys_bn, color = seri
   ) +
   labs(
     title = "B. 75+ Years of Great Britain Public Transport Demand",
-    subtitle = "Annual passenger journeys (billions), 1950 to 2025/26 — DfT BUS01, TSGB, LRT01 & ORR Table 1220",
+    subtitle = "Annual passenger journeys (billions), 1950 to 2025/26 (DfT BUS01, TSGB, LRT01 & ORR Table 1220)",
     x = NULL, y = NULL
   ) +
   theme_minimal(base_family = base_family, base_size = 10) +

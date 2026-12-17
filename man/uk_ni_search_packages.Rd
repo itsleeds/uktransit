@@ -2,7 +2,7 @@
 % Please edit documentation in R/ni_translink.R
 \name{uk_ni_search_packages}
 \alias{uk_ni_search_packages}
-\title{Search OpenDataNI CKAN Packages}
+\title{Search OpenDataNI CKAN Packages (Experimental)}
 \usage{
 uk_ni_search_packages(query = "translink", rows = 100L, format_filter = NULL)
 }
@@ -20,5 +20,6 @@ A \code{data.frame} with columns \code{dataset_slug}, \code{dataset_title},
 }
 \description{
 Queries the OpenDataNI CKAN API without authentication and returns a
-\code{data.frame} of matching dataset packages and resources.
+\code{data.frame} of matching dataset packages and resources. This Northern
+Ireland (Translink / OpenDataNI) data source is optional and experimental.
 }

@@ -1,7 +1,8 @@
-#' Search OpenDataNI CKAN Packages
+#' Search OpenDataNI CKAN Packages (Experimental)
 #'
 #' Queries the OpenDataNI CKAN API without authentication and returns a
-#' `data.frame` of matching dataset packages and resources.
+#' `data.frame` of matching dataset packages and resources. This Northern
+#' Ireland (Translink / OpenDataNI) data source is optional and experimental.
 #'
 #' @param query CKAN search query string (default `"translink"`).
 #' @param rows Maximum number of packages to return (default `100L`).
@@ -62,10 +63,12 @@ uk_ni_search_packages <- function(query = "translink", rows = 100L, format_filte
   df
 }
 
-#' List Translink (Northern Ireland) Open Data Resources
+#' List Translink (Northern Ireland) Open Data Resources (Experimental)
 #'
 #' Queries the OpenDataNI CKAN API (`organization:translink`) without
 #' authentication and returns a data.frame of available datasets and resources.
+#' This Northern Ireland (Translink / OpenDataNI) data source is optional and
+#' experimental.
 #'
 #' @param format_filter Optional character vector of formats to filter by
 #'   (case-insensitive, e.g. `"ZIP"`, `"CSV"`, `"GeoJSON"`).
@@ -77,12 +80,13 @@ uk_ni_list_resources <- function(format_filter = NULL) {
   uk_ni_search_packages(query = "organization:translink", rows = 100L, format_filter = format_filter)
 }
 
-#' Download Resources for an OpenDataNI CKAN Package
+#' Download Resources for an OpenDataNI CKAN Package (Experimental)
 #'
-#' Resolves resources via `package_show` on `admin.opendatani.gov.uk` and
-#' downloads them to `dest_dir`. Per-resource errors (such as Cloudflare WAF
-#' HTTP 403 blocks on certain Translink timetable ZIPs) are caught and reported as
-#' warnings so remaining resources still download cleanly.
+#' Optional/experimental helper that resolves resources via `package_show` on
+#' `admin.opendatani.gov.uk` and downloads them to `dest_dir`. Per-resource
+#' errors (such as Cloudflare WAF HTTP 403 blocks on certain Translink timetable
+#' ZIPs) are caught and reported as warnings so remaining resources still
+#' download cleanly.
 #'
 #' @param slug OpenDataNI package slug (e.g. `"translink-bus-stop-list"`).
 #' @param dest_dir Directory where files will be saved. Defaults to
@@ -149,12 +153,13 @@ uk_ni_download_package <- function(
   invisible(out)
 }
 
-#' Download Latest Translink Timetable ZIP Archives
+#' Download Latest Translink Timetable ZIP Archives (Experimental)
 #'
-#' Uses `uk_ni_list_resources()` to resolve the current TransXChange ZIP URLs
-#' for Translink Ulsterbus/Goldliner, Metro/Glider, and NI Railways, and
-#' downloads them to `dest_dir`. Note that Translink timetable ZIP hosts may
-#' enforce Cloudflare WAF checks on automated clients.
+#' Optional/experimental helper that uses `uk_ni_list_resources()` to resolve
+#' the current TransXChange ZIP URLs for Translink Ulsterbus/Goldliner,
+#' Metro/Glider, and NI Railways, and downloads them to `dest_dir`. Note that
+#' Translink timetable ZIP hosts may enforce Cloudflare WAF checks on automated
+#' clients and upstream feed slugs may change over time.
 #'
 #' @param dest_dir Directory where the ZIP files will be saved. Defaults to
 #'   `uk_get_data_directory("ni/translink")`.

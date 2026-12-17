@@ -7,7 +7,7 @@ template:
     link-color: "#0f4c5c"
 
 home:
-  title: uktransit — Programmatic Access to UK Public Transport Datasets
+  title: "uktransit: Programmatic Access to UK Public Transport Datasets"
   description: Download and archive UK public transport timetable, stop, operator, fare, and disruption datasets (SCRAPE project).
 
 reference:
@@ -64,7 +64,7 @@ reference:
       - uk_tfgm_gmal_archive
 
   - title: Devolved Nations (Scotland, Wales, Northern Ireland)
-    desc: Transport Scotland STS, StatsWales REST API, NISRA PxStat, and OpenDataNI Translink timetables.
+    desc: Transport Scotland STS, StatsWales REST API, NISRA PxStat, and optional/experimental OpenDataNI Translink feeds.
     contents:
       - uk_scotland_sts_list
       - uk_scotland_sts_download

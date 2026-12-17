@@ -25,7 +25,7 @@ The package connects directly to the upstream UK transport portals and APIs:
 
 - DfT NaPTAN portal and Access Nodes API v1: <https://beta-naptan.dft.gov.uk/> and <https://naptan.api.dft.gov.uk/v1/access-nodes?dataFormat=csv>
 - Traveline National Operator Codes (NOC) portal and XML API: <https://www.travelinedata.org.uk/noc/advanced> and <https://www.travelinedata.org.uk/noc/api/1.0/nocrecords.xml>
-- OpenDataNI Translink catalogue and CKAN API: <https://admin.opendatani.gov.uk/dataset?organization=translink> and <https://admin.opendatani.gov.uk/api/3/action/package_search?q=organization:translink&rows=50>
+- Optional/experimental OpenDataNI Translink catalogue and CKAN API: <https://admin.opendatani.gov.uk/dataset?organization=translink> and <https://admin.opendatani.gov.uk/api/3/action/package_search?q=organization:translink&rows=50>
 - DfT Bus Open Data Service (BODS) API and public bulk archives: <https://data.bus-data.dft.gov.uk/api/>, <https://data.bus-data.dft.gov.uk/timetable/download/gtfs-file/all/>, and <https://data.bus-data.dft.gov.uk/timetable/download/bulk_archive>
 - Traveline National Dataset (TNDS) FTP information: <https://www.travelinedata.org.uk/traveline-open-data/traveline-national-dataset>
 - National Rail Data Portal (NRDP): <https://opendata.nationalrail.co.uk/>
@@ -69,7 +69,7 @@ noc_path <- fetch_or_release(uk_noc_download(), "noc_2026-12-01.xml")
 noc_info <- uk_noc_summary(noc_path)
 noc_info$tables
 
-# 3. Northern Ireland (Translink / OpenDataNI) timetables via CKAN
+# 3. Optional/experimental: Northern Ireland (Translink / OpenDataNI) timetables via CKAN
 ni_res <- tryCatch(uk_ni_list_resources(format_filter = "ZIP"), error = function(e) NULL)
 if (!is.null(ni_res)) head(ni_res[, c("dataset_slug", "resource_name")], 5)
 

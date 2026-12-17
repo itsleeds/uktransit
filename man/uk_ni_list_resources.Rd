@@ -2,7 +2,7 @@
 % Please edit documentation in R/ni_translink.R
 \name{uk_ni_list_resources}
 \alias{uk_ni_list_resources}
-\title{List Translink (Northern Ireland) Open Data Resources}
+\title{List Translink (Northern Ireland) Open Data Resources (Experimental)}
 \usage{
 uk_ni_list_resources(format_filter = NULL)
 }
@@ -17,4 +17,6 @@ A \code{data.frame} with columns \code{dataset_slug}, \code{dataset_title},
 \description{
 Queries the OpenDataNI CKAN API (\code{organization:translink}) without
 authentication and returns a data.frame of available datasets and resources.
+This Northern Ireland (Translink / OpenDataNI) data source is optional and
+experimental.
 }

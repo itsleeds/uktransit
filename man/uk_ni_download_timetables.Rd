@@ -2,7 +2,7 @@
 % Please edit documentation in R/ni_translink.R
 \name{uk_ni_download_timetables}
 \alias{uk_ni_download_timetables}
-\title{Download Latest Translink Timetable ZIP Archives}
+\title{Download Latest Translink Timetable ZIP Archives (Experimental)}
 \usage{
 uk_ni_download_timetables(
   dest_dir = uk_get_data_directory("ni/translink"),
@@ -23,8 +23,9 @@ uk_ni_download_timetables(
 Invisibly returns a named character vector of downloaded file paths.
 }
 \description{
-Uses \code{uk_ni_list_resources()} to resolve the current TransXChange ZIP URLs
-for Translink Ulsterbus/Goldliner, Metro/Glider, and NI Railways, and
-downloads them to \code{dest_dir}. Note that Translink timetable ZIP hosts may
-enforce Cloudflare WAF checks on automated clients.
+Optional/experimental helper that uses \code{uk_ni_list_resources()} to resolve
+the current TransXChange ZIP URLs for Translink Ulsterbus/Goldliner,
+Metro/Glider, and NI Railways, and downloads them to \code{dest_dir}. Note that
+Translink timetable ZIP hosts may enforce Cloudflare WAF checks on automated
+clients and upstream feed slugs may change over time.
 }

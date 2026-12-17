@@ -25,7 +25,7 @@ Each example below links to the live external dataset hosted outside GitHub:
 
 - NaPTAN West Yorkshire (ATCO 450) CSV on DfT NaPTAN API v1: <https://naptan.api.dft.gov.uk/v1/access-nodes?atcoAreaCodes=450&dataFormat=csv>
 - Traveline National Operator Codes (NOC) XML on Traveline Data: <https://www.travelinedata.org.uk/noc/api/1.0/nocrecords.xml>
-- Northern Ireland Translink catalogue on OpenDataNI CKAN API: <https://admin.opendatani.gov.uk/api/3/action/package_search?q=organization:translink&rows=50>
+- Northern Ireland Translink catalogue on OpenDataNI CKAN API (optional/experimental): <https://admin.opendatani.gov.uk/api/3/action/package_search?q=organization:translink&rows=50>
 - BODS public bulk timetables (GTFS): <https://data.bus-data.dft.gov.uk/timetable/download/gtfs-file/all/>
 - BODS public bulk timetables (TransXChange): <https://data.bus-data.dft.gov.uk/timetable/download/bulk_archive>
 - BODS public bulk fares (NeTEx): <https://data.bus-data.dft.gov.uk/fares/download/bulk_archive>
@@ -141,9 +141,9 @@ barplot(
 )
 ```
 
-## Example 3: Northern Ireland Railways TransXChange 2.4
+## Example 3: Northern Ireland Railways TransXChange 2.4 (Optional / Experimental)
 
-Query the OpenDataNI CKAN API (<https://admin.opendatani.gov.uk/api/3/action/package_search?q=organization:translink&rows=50>) to resolve the current TransXChange ZIP URL dynamically and plot the embedded station coordinates:
+Northern Ireland (Translink / OpenDataNI) support is optional and experimental because upstream Translink timetable ZIP hosts may enforce Cloudflare WAF checks on automated clients (falling back to the archived 2026-12-01 snapshot below when blocked). Query the OpenDataNI CKAN API (<https://admin.opendatani.gov.uk/api/3/action/package_search?q=organization:translink&rows=50>) to resolve the current TransXChange ZIP URL dynamically and plot the embedded station coordinates:
 
 ```{r ni-rail, message = FALSE}
 ni_zips <- tryCatch(uk_ni_list_resources(format_filter = "ZIP"), error = function(e) NULL)

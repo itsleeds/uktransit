@@ -2,7 +2,7 @@
 % Please edit documentation in R/ni_translink.R
 \name{uk_ni_download_package}
 \alias{uk_ni_download_package}
-\title{Download Resources for an OpenDataNI CKAN Package}
+\title{Download Resources for an OpenDataNI CKAN Package (Experimental)}
 \usage{
 uk_ni_download_package(
   slug,
@@ -26,8 +26,9 @@ Invisibly returns a character vector of successfully downloaded file
 paths.
 }
 \description{
-Resolves resources via \code{package_show} on \code{admin.opendatani.gov.uk} and
-downloads them to \code{dest_dir}. Per-resource errors (such as Cloudflare WAF
-HTTP 403 blocks on certain Translink timetable ZIPs) are caught and reported as
-warnings so remaining resources still download cleanly.
+Optional/experimental helper that resolves resources via \code{package_show} on
+\code{admin.opendatani.gov.uk} and downloads them to \code{dest_dir}. Per-resource
+errors (such as Cloudflare WAF HTTP 403 blocks on certain Translink timetable
+ZIPs) are caught and reported as warnings so remaining resources still
+download cleanly.
 }

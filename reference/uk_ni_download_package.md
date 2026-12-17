@@ -1,9 +1,10 @@
-# Download Resources for an OpenDataNI CKAN Package
+# Download Resources for an OpenDataNI CKAN Package (Experimental)
 
-Resolves resources via `package_show` on `admin.opendatani.gov.uk` and
-downloads them to `dest_dir`. Per-resource errors (such as Cloudflare
-WAF HTTP 403 blocks on certain Translink timetable ZIPs) are caught and
-reported as warnings so remaining resources still download cleanly.
+Optional/experimental helper that resolves resources via `package_show`
+on `admin.opendatani.gov.uk` and downloads them to `dest_dir`.
+Per-resource errors (such as Cloudflare WAF HTTP 403 blocks on certain
+Translink timetable ZIPs) are caught and reported as warnings so
+remaining resources still download cleanly.
 
 ## Usage
 

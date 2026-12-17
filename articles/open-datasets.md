@@ -14,7 +14,8 @@ GitHub:
   <https://naptan.api.dft.gov.uk/v1/access-nodes?atcoAreaCodes=450&dataFormat=csv>
 - Traveline National Operator Codes (NOC) XML on Traveline Data:
   <https://www.travelinedata.org.uk/noc/api/1.0/nocrecords.xml>
-- Northern Ireland Translink catalogue on OpenDataNI CKAN API:
+- Northern Ireland Translink catalogue on OpenDataNI CKAN API
+  (optional/experimental):
   <https://admin.opendatani.gov.uk/api/3/action/package_search?q=organization:translink&rows=50>
 - BODS public bulk timetables (GTFS):
   <https://data.bus-data.dft.gov.uk/timetable/download/gtfs-file/all/>
@@ -135,7 +136,7 @@ summarise its tables:
 noc_file <- fetch_or_release(uk_noc_download(), "noc_2026-12-01.xml")
 noc_summary <- uk_noc_summary(noc_file)
 noc_summary$generation_date
-#> [1] "2026-12-17T12:46:27+00:00"
+#> [1] "2026-12-17T12:50:52+00:00"
 noc_summary$tables
 #>                 table records
 #> 1           DataOwner       1
@@ -164,9 +165,12 @@ barplot(
 
 ![](open-datasets_files/figure-html/noc-tables-1.png)
 
-## Example 3: Northern Ireland Railways TransXChange 2.4
+## Example 3: Northern Ireland Railways TransXChange 2.4 (Optional / Experimental)
 
-Query the OpenDataNI CKAN API
+Northern Ireland (Translink / OpenDataNI) support is optional and
+experimental because upstream Translink timetable ZIP hosts may enforce
+Cloudflare WAF checks on automated clients (falling back to the archived
+2026-12-01 snapshot below when blocked). Query the OpenDataNI CKAN API
 (<https://admin.opendatani.gov.uk/api/3/action/package_search?q=organization:translink&rows=50>)
 to resolve the current TransXChange ZIP URL dynamically and plot the
 embedded station coordinates:
@@ -254,9 +258,9 @@ bods_meta[, c("feed", "status", "size_mb", "last_modified")]
 #> 1           gtfs    200      NA                          <NA>
 #> 2 timetables_txc    200 2125.01 Thu, 17 Dec 2026 00:31:59 GMT
 #> 3          fares    200 2079.59 Thu, 17 Dec 2026 00:34:07 GMT
-#> 4    disruptions    200    0.20 Thu, 17 Dec 2026 12:47:58 GMT
-#> 5     avl_sirivm    200    2.39 Thu, 17 Dec 2026 12:48:11 GMT
-#> 6     avl_gtfsrt    200    1.80 Thu, 17 Dec 2026 12:48:29 GMT
+#> 4    disruptions    200    0.20 Thu, 17 Dec 2026 12:50:58 GMT
+#> 5     avl_sirivm    200    2.40 Thu, 17 Dec 2026 12:51:30 GMT
+#> 6     avl_gtfsrt    200    1.80 Thu, 17 Dec 2026 12:51:28 GMT
 #> 7      coach_txc    200    3.92 Fri, 11 Dec 2026 15:31:07 GMT
 #> 8 coach_atco_cif    200    0.59 Fri, 11 Dec 2026 15:31:06 GMT
 #> 9      catalogue    200   24.89 Thu, 17 Dec 2026 12:36:47 GMT
@@ -267,7 +271,7 @@ disruptions_zip <- fetch_or_release(
 )
 unzip(disruptions_zip, list = TRUE)
 #>         Name  Length                Date
-#> 1 sirisx.xml 3957900 2026-12-17 12:47:00
+#> 1 sirisx.xml 3957900 2026-12-17 12:51:00
 
 known <- bods_meta[!is.na(bods_meta$size_mb) & bods_meta$size_mb > 0, ]
 known <- known[order(known$size_mb), ]

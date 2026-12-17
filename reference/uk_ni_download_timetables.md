@@ -1,11 +1,12 @@
-# Download Latest Translink Timetable ZIP Archives
+# Download Latest Translink Timetable ZIP Archives (Experimental)
 
-Uses
+Optional/experimental helper that uses
 [`uk_ni_list_resources()`](https://itsleeds.github.io/uktransit/reference/uk_ni_list_resources.md)
 to resolve the current TransXChange ZIP URLs for Translink
 Ulsterbus/Goldliner, Metro/Glider, and NI Railways, and downloads them
 to `dest_dir`. Note that Translink timetable ZIP hosts may enforce
-Cloudflare WAF checks on automated clients.
+Cloudflare WAF checks on automated clients and upstream feed slugs may
+change over time.
 
 ## Usage
 

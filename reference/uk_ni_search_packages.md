@@ -1,7 +1,9 @@
-# Search OpenDataNI CKAN Packages
+# Search OpenDataNI CKAN Packages (Experimental)
 
 Queries the OpenDataNI CKAN API without authentication and returns a
-`data.frame` of matching dataset packages and resources.
+`data.frame` of matching dataset packages and resources. This Northern
+Ireland (Translink / OpenDataNI) data source is optional and
+experimental.
 
 ## Usage
 

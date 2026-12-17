@@ -19,7 +19,7 @@ APIs:
 - Traveline National Operator Codes (NOC) portal and XML API:
   <https://www.travelinedata.org.uk/noc/advanced> and
   <https://www.travelinedata.org.uk/noc/api/1.0/nocrecords.xml>
-- OpenDataNI Translink catalogue and CKAN API:
+- Optional/experimental OpenDataNI Translink catalogue and CKAN API:
   <https://admin.opendatani.gov.uk/dataset?organization=translink> and
   <https://admin.opendatani.gov.uk/api/3/action/package_search?q=organization:translink&rows=50>
 - DfT Bus Open Data Service (BODS) API and public bulk archives:
@@ -90,7 +90,7 @@ noc_info$tables
 #> 7           Operators    3138
 #> 8          PublicName    3244
 
-# 3. Northern Ireland (Translink / OpenDataNI) timetables via CKAN
+# 3. Optional/experimental: Northern Ireland (Translink / OpenDataNI) timetables via CKAN
 ni_res <- tryCatch(uk_ni_list_resources(format_filter = "ZIP"), error = function(e) NULL)
 if (!is.null(ni_res)) head(ni_res[, c("dataset_slug", "resource_name")], 5)
 #>                                                   dataset_slug
@@ -113,9 +113,9 @@ bods_info[, c("feed", "status", "size_mb", "last_modified")]
 #> 1           gtfs    200      NA                          <NA>
 #> 2 timetables_txc    200 2125.01 Thu, 17 Dec 2026 00:31:59 GMT
 #> 3          fares    200 2079.59 Thu, 17 Dec 2026 00:34:07 GMT
-#> 4    disruptions    200    0.20 Thu, 17 Dec 2026 12:46:58 GMT
-#> 5     avl_sirivm    200    2.39 Thu, 17 Dec 2026 12:47:20 GMT
-#> 6     avl_gtfsrt    200    1.80 Thu, 17 Dec 2026 12:47:28 GMT
+#> 4    disruptions    200    0.20 Thu, 17 Dec 2026 12:49:58 GMT
+#> 5     avl_sirivm    200    2.40 Thu, 17 Dec 2026 12:50:51 GMT
+#> 6     avl_gtfsrt    200    1.80 Thu, 17 Dec 2026 12:50:49 GMT
 #> 7      coach_txc    200    3.92 Fri, 11 Dec 2026 15:31:07 GMT
 #> 8 coach_atco_cif    200    0.59 Fri, 11 Dec 2026 15:31:06 GMT
 #> 9      catalogue    200   24.89 Thu, 17 Dec 2026 12:36:47 GMT

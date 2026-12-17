@@ -99,7 +99,7 @@ and Transport for Greater Manchester (TfGM / GMAL).
 ## Devolved Nations (Scotland, Wales, Northern Ireland)
 
 Transport Scotland STS, StatsWales REST API, NISRA PxStat, and
-OpenDataNI Translink timetables.
+optional/experimental OpenDataNI Translink feeds.
 
 - [`uk_scotland_sts_list()`](https://itsleeds.github.io/uktransit/reference/uk_scotland_sts_list.md)
   : List Scottish Transport Statistics Workbooks on transport.gov.scot
@@ -110,13 +110,13 @@ OpenDataNI Translink timetables.
 - [`uk_nisra_download()`](https://itsleeds.github.io/uktransit/reference/uk_nisra_download.md)
   : Download a Dataset from the NISRA PxStat Open API
 - [`uk_ni_search_packages()`](https://itsleeds.github.io/uktransit/reference/uk_ni_search_packages.md)
-  : Search OpenDataNI CKAN Packages
+  : Search OpenDataNI CKAN Packages (Experimental)
 - [`uk_ni_list_resources()`](https://itsleeds.github.io/uktransit/reference/uk_ni_list_resources.md)
-  : List Translink (Northern Ireland) Open Data Resources
+  : List Translink (Northern Ireland) Open Data Resources (Experimental)
 - [`uk_ni_download_package()`](https://itsleeds.github.io/uktransit/reference/uk_ni_download_package.md)
-  : Download Resources for an OpenDataNI CKAN Package
+  : Download Resources for an OpenDataNI CKAN Package (Experimental)
 - [`uk_ni_download_timetables()`](https://itsleeds.github.io/uktransit/reference/uk_ni_download_timetables.md)
-  : Download Latest Translink Timetable ZIP Archives
+  : Download Latest Translink Timetable ZIP Archives (Experimental)
 
 ## Historical & Academic Archives
 

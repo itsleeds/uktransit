@@ -39,8 +39,8 @@ National Operator Codes (NOC).
 
 ## Bus Open Data Service (BODS)
 
-Public bulk TransXChange, GTFS, NeTEx fares, SIRI-SX disruptions, and
-authenticated BODS REST API v1.
+Public bulk TransXChange, GTFS, NeTEx fares, SIRI-SX disruptions,
+national coach data, data catalogue, and authenticated BODS REST API v1.
 
 - [`uk_bods_bulk_info()`](https://itsleeds.github.io/uktransit/reference/uk_bods_bulk_info.md)
   : Inspect BODS Unauthenticated Bulk Archive Metadata

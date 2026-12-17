@@ -29,5 +29,5 @@ Invisibly returns the normalised `data_path`.
 
 ``` r
 uk_set_data_directory(tempdir())
-#> `UKTRANSIT_DATA_DIRECTORY` set to /tmp/RtmpbPdf0I.
+#> `UKTRANSIT_DATA_DIRECTORY` set to /tmp/RtmpXCDhu1.
 ```

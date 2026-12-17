@@ -56,8 +56,9 @@ uk_set_parquet_directory("/data/silver/uktransit")
   ([`uk_bods_bulk_info()`](https://itsleeds.github.io/uktransit/reference/uk_bods_bulk_info.md),
   [`uk_bods_download_bulk()`](https://itsleeds.github.io/uktransit/reference/uk_bods_download_bulk.md),
   [`uk_bods_download_gtfs()`](https://itsleeds.github.io/uktransit/reference/uk_bods_download_gtfs.md))
-  — public bulk TransXChange, GTFS (national & regional), NeTEx fares,
-  SIRI-SX disruptions, SIRI-VM, and GTFS-RT feeds.
+  — public bulk TransXChange, GTFS (national & regional), national coach
+  (in TransXChange and ATCO-CIF), NeTEx fares, SIRI-SX disruptions,
+  SIRI-VM, GTFS-RT feeds, and BODS data catalogue downloads.
 - **DfT Official Statistics via GOV.UK Content API**
   ([`uk_dft_slugs()`](https://itsleeds.github.io/uktransit/reference/uk_dft_slugs.md),
   [`uk_govuk_list_attachments()`](https://itsleeds.github.io/uktransit/reference/uk_govuk_list_attachments.md),

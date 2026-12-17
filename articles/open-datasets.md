@@ -24,6 +24,12 @@ GitHub:
   <https://data.bus-data.dft.gov.uk/fares/download/bulk_archive>
 - BODS public bulk disruptions (SIRI-SX):
   <https://data.bus-data.dft.gov.uk/disruptions/download/bulk_archive>
+- BODS public coach data (TransXChange 2.4 PTI):
+  <https://coach.bus-data.dft.gov.uk/TxC-2.4.zip>
+- BODS public coach data (ATCO-CIF):
+  <https://coach.bus-data.dft.gov.uk/ATCO-CIF.zip>
+- BODS data catalogue (CSV metadata archive):
+  <https://data.bus-data.dft.gov.uk/catalogue/>
 
 For reproducible offline snapshots from 2026-12-01, matching files are
 also archived at
@@ -129,7 +135,7 @@ summarise its tables:
 noc_file <- fetch_or_release(uk_noc_download(), "noc_2026-12-01.xml")
 noc_summary <- uk_noc_summary(noc_file)
 noc_summary$generation_date
-#> [1] "2026-12-16T14:45:16+00:00"
+#> [1] "2026-12-17T12:46:27+00:00"
 noc_summary$tables
 #>                 table records
 #> 1           DataOwner       1
@@ -235,7 +241,7 @@ legend(
 
 ## Example 4: BODS Public Bulk Archives (Timetables, Fares, and Disruptions)
 
-BODS publishes six unauthenticated bulk ZIP archives at
+BODS publishes nine unauthenticated bulk ZIP archives at
 <https://data.bus-data.dft.gov.uk/>. Because `timetables_txc` (around
 2.3 GB) and `fares` (around 2.3 GB, NeTEx XML) are large daily archives,
 inspect metadata via `HEAD` requests before downloading:
@@ -246,11 +252,14 @@ bods_meta <- uk_bods_bulk_info()
 bods_meta[, c("feed", "status", "size_mb", "last_modified")]
 #>             feed status size_mb                 last_modified
 #> 1           gtfs    200      NA                          <NA>
-#> 2 timetables_txc    200 2105.28 Wed, 16 Dec 2026 00:31:52 GMT
-#> 3          fares    200 2320.24 Wed, 16 Dec 2026 00:34:01 GMT
-#> 4    disruptions    200    0.19 Wed, 16 Dec 2026 14:45:30 GMT
-#> 5     avl_sirivm    200    2.41 Wed, 16 Dec 2026 14:46:00 GMT
-#> 6     avl_gtfsrt    200    1.81 Wed, 16 Dec 2026 14:45:58 GMT
+#> 2 timetables_txc    200 2125.01 Thu, 17 Dec 2026 00:31:59 GMT
+#> 3          fares    200 2079.59 Thu, 17 Dec 2026 00:34:07 GMT
+#> 4    disruptions    200    0.20 Thu, 17 Dec 2026 12:47:58 GMT
+#> 5     avl_sirivm    200    2.39 Thu, 17 Dec 2026 12:48:11 GMT
+#> 6     avl_gtfsrt    200    1.80 Thu, 17 Dec 2026 12:48:29 GMT
+#> 7      coach_txc    200    3.92 Fri, 11 Dec 2026 15:31:07 GMT
+#> 8 coach_atco_cif    200    0.59 Fri, 11 Dec 2026 15:31:06 GMT
+#> 9      catalogue    200   24.89 Thu, 17 Dec 2026 12:36:47 GMT
 
 disruptions_zip <- fetch_or_release(
   uk_bods_download_bulk("disruptions"),
@@ -258,7 +267,7 @@ disruptions_zip <- fetch_or_release(
 )
 unzip(disruptions_zip, list = TRUE)
 #>         Name  Length                Date
-#> 1 sirisx.xml 3728404 2026-12-16 14:45:00
+#> 1 sirisx.xml 3957900 2026-12-17 12:47:00
 
 known <- bods_meta[!is.na(bods_meta$size_mb) & bods_meta$size_mb > 0, ]
 known <- known[order(known$size_mb), ]

@@ -8,7 +8,8 @@ ZIP archives. No API key is required for bulk downloads. Handles HTTP
 
 ``` r
 uk_bods_download_bulk(
-  feed = c("gtfs", "timetables_txc", "fares", "disruptions", "avl_sirivm", "avl_gtfsrt"),
+  feed = c("gtfs", "timetables_txc", "fares", "disruptions", "avl_sirivm", "avl_gtfsrt",
+    "coach_txc", "coach_atco_cif", "catalogue"),
   dest_dir = uk_get_data_directory("bods"),
   filename = NULL,
   overwrite = FALSE
@@ -20,7 +21,8 @@ uk_bods_download_bulk(
 - feed:
 
   One of `"gtfs"`, `"timetables_txc"`, `"fares"`, `"disruptions"`,
-  `"avl_sirivm"`, or `"avl_gtfsrt"`.
+  `"avl_sirivm"`, `"avl_gtfsrt"`, `"coach_txc"`, `"coach_atco_cif"`, or
+  `"catalogue"`.
 
 - dest_dir:
 

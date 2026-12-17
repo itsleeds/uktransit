@@ -14,9 +14,10 @@ uk_bods_bulk_info(feeds = names(bods_bulk_urls()))
 
 - feeds:
 
-  Character vector of bulk feed names. Defaults to all 6 public bulk
+  Character vector of bulk feed names. Defaults to all 9 public bulk
   feeds: `"gtfs"`, `"timetables_txc"`, `"fares"`, `"disruptions"`,
-  `"avl_sirivm"`, and `"avl_gtfsrt"`.
+  `"avl_sirivm"`, `"avl_gtfsrt"`, `"coach_txc"`, `"coach_atco_cif"`, and
+  `"catalogue"`.
 
 ## Value
 

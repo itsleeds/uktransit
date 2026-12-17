@@ -43,7 +43,7 @@ redirects to signed CloudFront URLs and validates ZIP magic bytes."></head><body
   <main id="main" class="col-md-9"><div class="page-header">
 
       <h1>Download a Public BODS Bulk Archive</h1>
-      <small class="dont-index">Source: <a href="https://github.com/itsleeds/uktransit/blob/historic-rail-osm-2026-12-16/R/bods.R" class="external-link"><code>R/bods.R</code></a></small>
+      <small class="dont-index">Source: <a href="https://github.com/itsleeds/uktransit/blob/main/R/bods.R" class="external-link"><code>R/bods.R</code></a></small>
       <div class="d-none name"><code>uk_bods_download_bulk.Rd</code></div>
     </div>
 
@@ -56,7 +56,8 @@ redirects to signed CloudFront URLs and validates ZIP magic bytes.</p>
     <div class="section level2">
     <h2 id="ref-usage">Usage<a class="anchor" aria-label="anchor" href="#ref-usage"></a></h2>
     <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="fu">uk_bods_download_bulk</span><span class="op">(</span></span>
-<span>  feed <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"gtfs"</span>, <span class="st">"timetables_txc"</span>, <span class="st">"fares"</span>, <span class="st">"disruptions"</span>, <span class="st">"avl_sirivm"</span>, <span class="st">"avl_gtfsrt"</span><span class="op">)</span>,</span>
+<span>  feed <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"gtfs"</span>, <span class="st">"timetables_txc"</span>, <span class="st">"fares"</span>, <span class="st">"disruptions"</span>, <span class="st">"avl_sirivm"</span>, <span class="st">"avl_gtfsrt"</span>,</span>
+<span>    <span class="st">"coach_txc"</span>, <span class="st">"coach_atco_cif"</span>, <span class="st">"catalogue"</span><span class="op">)</span>,</span>
 <span>  dest_dir <span class="op">=</span> <span class="fu"><a href="uk_get_data_directory.html">uk_get_data_directory</a></span><span class="op">(</span><span class="st">"bods"</span><span class="op">)</span>,</span>
 <span>  filename <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  overwrite <span class="op">=</span> <span class="cn">FALSE</span></span>
@@ -69,7 +70,8 @@ redirects to signed CloudFront URLs and validates ZIP magic bytes.</p>
 
 <dl><dt id="arg-feed">feed<a class="anchor" aria-label="anchor" href="#arg-feed"></a></dt>
 <dd><p>One of <code>"gtfs"</code>, <code>"timetables_txc"</code>, <code>"fares"</code>, <code>"disruptions"</code>,
-<code>"avl_sirivm"</code>, or <code>"avl_gtfsrt"</code>.</p></dd>
+<code>"avl_sirivm"</code>, <code>"avl_gtfsrt"</code>, <code>"coach_txc"</code>, <code>"coach_atco_cif"</code>, or
+<code>"catalogue"</code>.</p></dd>
 
 
 <dt id="arg-dest-dir">dest_dir<a class="anchor" aria-label="anchor" href="#arg-dest-dir"></a></dt>

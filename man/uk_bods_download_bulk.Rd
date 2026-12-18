@@ -6,7 +6,7 @@
 \usage{
 uk_bods_download_bulk(
   feed = c("gtfs", "timetables_txc", "fares", "disruptions", "avl_sirivm", "avl_gtfsrt",
-    "coach_txc", "coach_atco_cif", "catalogue"),
+    "coach_txc", "coach_atco_cif", "data_catalogue"),
   dest_dir = uk_get_data_directory("bods"),
   filename = NULL,
   overwrite = FALSE
@@ -15,7 +15,7 @@ uk_bods_download_bulk(
 \arguments{
 \item{feed}{One of \code{"gtfs"}, \code{"timetables_txc"}, \code{"fares"}, \code{"disruptions"},
 \code{"avl_sirivm"}, \code{"avl_gtfsrt"}, \code{"coach_txc"}, \code{"coach_atco_cif"}, or
-\code{"catalogue"}.}
+\code{"data_catalogue"}.}
 
 \item{dest_dir}{Directory where the ZIP file will be saved. Defaults to
 \code{uk_get_data_directory("bods")}.}

@@ -8,7 +8,7 @@ test_that("bods_bulk_urls registers all public BODS bulk feeds with exact URLs",
     avl_gtfsrt = "https://data.bus-data.dft.gov.uk/avl/download/gtfsrt",
     coach_txc = "https://coach.bus-data.dft.gov.uk/TxC-2.4.zip",
     coach_atco_cif = "https://coach.bus-data.dft.gov.uk/ATCO-CIF.zip",
-    catalogue = "https://data.bus-data.dft.gov.uk/catalogue/"
+    data_catalogue = "https://data.bus-data.dft.gov.uk/catalogue/"
   )
   expect_identical(uktransit:::bods_bulk_urls(), expected)
 })

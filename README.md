@@ -39,6 +39,7 @@ uk_set_parquet_directory("/data/silver/uktransit")
 - **BODS REST API v1** (`uk_bods_api_get()`, `BODS_API_KEY`)
 - **TNDS FTP** (`uk_tnds_list()`, `uk_tnds_download()`, `TNDS_USER`, `TNDS_PASS`)
 - **National Rail Data Portal** (`uk_rail_authenticate()`, `uk_rail_download()`, `NRDP_USER`, `NRDP_PASS`)
+- **TfWM API Portal (West Midlands)** (`uk_tfwm_download()`, `TFWM_APP_ID`, `TFWM_APP_KEY`): GTFS schedule and GTFS-RT trip updates (plain HTTP; credentials rotate in 2027).
 
 ## Binary GTFS-Parquet Compression
 

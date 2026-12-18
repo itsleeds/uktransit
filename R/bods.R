@@ -8,7 +8,7 @@ bods_bulk_urls <- function() {
     avl_gtfsrt = "https://data.bus-data.dft.gov.uk/avl/download/gtfsrt",
     coach_txc = "https://coach.bus-data.dft.gov.uk/TxC-2.4.zip",
     coach_atco_cif = "https://coach.bus-data.dft.gov.uk/ATCO-CIF.zip",
-    catalogue = "https://data.bus-data.dft.gov.uk/catalogue/"
+    data_catalogue = "https://data.bus-data.dft.gov.uk/catalogue/"
   )
 }
 
@@ -45,7 +45,7 @@ uk_bods_gtfs_regions <- function() {
 #' @param feeds Character vector of bulk feed names. Defaults to all 9 public
 #'   bulk feeds: `"gtfs"`, `"timetables_txc"`, `"fares"`, `"disruptions"`,
 #'   `"avl_sirivm"`, `"avl_gtfsrt"`, `"coach_txc"`, `"coach_atco_cif"`, and
-#'   `"catalogue"`.
+#'   `"data_catalogue"`.
 #'
 #' @return A `data.frame` with columns `feed`, `status`, `size_mb`,
 #'   `last_modified`, and `url`.
@@ -87,7 +87,7 @@ uk_bods_bulk_info <- function(feeds = names(bods_bulk_urls())) {
 #'
 #' @param feed One of `"gtfs"`, `"timetables_txc"`, `"fares"`, `"disruptions"`,
 #'   `"avl_sirivm"`, `"avl_gtfsrt"`, `"coach_txc"`, `"coach_atco_cif"`, or
-#'   `"catalogue"`.
+#'   `"data_catalogue"`.
 #' @param dest_dir Directory where the ZIP file will be saved. Defaults to
 #'   `uk_get_data_directory("bods")`.
 #' @param filename Optional output filename. Defaults to
@@ -97,7 +97,7 @@ uk_bods_bulk_info <- function(feeds = names(bods_bulk_urls())) {
 #' @return Invisibly returns the path to the downloaded ZIP file.
 #' @export
 uk_bods_download_bulk <- function(
-  feed = c("gtfs", "timetables_txc", "fares", "disruptions", "avl_sirivm", "avl_gtfsrt", "coach_txc", "coach_atco_cif", "catalogue"),
+  feed = c("gtfs", "timetables_txc", "fares", "disruptions", "avl_sirivm", "avl_gtfsrt", "coach_txc", "coach_atco_cif", "data_catalogue"),
   dest_dir = uk_get_data_directory("bods"),
   filename = NULL,
   overwrite = FALSE

@@ -208,14 +208,14 @@ if ("B" %in% phases) {
     out
   })
 
-  message("\n--- PHASE B5: Current National Reference, BODS, Rail/Coach GTFS, TfGM ---")
+  message("\n--- PHASE B5: Current National Reference, BODS, Rail/Coach GTFS, TfGM & TfWM ---")
   run_safe("naptan", "all_csv", "https://naptan.api.dft.gov.uk/v1/access-nodes?dataFormat=csv", uk_naptan_download(format = "csv"))
   run_safe("naptan", "all_xml", "https://naptan.api.dft.gov.uk/v1/access-nodes?dataFormat=xml", uk_naptan_download(format = "xml"))
   run_safe("nptg", "xml", "https://naptan.api.dft.gov.uk/v1/nptg", uk_nptg_download("xml"))
   run_safe("nptg", "csv", "https://naptan.api.dft.gov.uk/v1/nptg/localities", uk_nptg_download("csv"))
   run_safe("noc", "xml", "https://www.travelinedata.org.uk/noc/api/1.0/nocrecords.xml", uk_noc_download())
 
-  for (bf in c("gtfs", "timetables_txc", "fares", "disruptions", "avl_sirivm", "avl_gtfsrt", "coach_txc", "coach_atco_cif", "catalogue")) {
+  for (bf in c("gtfs", "timetables_txc", "fares", "disruptions", "avl_sirivm", "avl_gtfsrt", "coach_txc", "coach_atco_cif", "data_catalogue")) {
     run_safe("bods_bulk", bf, paste0("bods:", bf), uk_bods_download_bulk(bf))
   }
   for (reg in setdiff(uk_bods_gtfs_regions(), "all")) {
@@ -262,6 +262,14 @@ if ("B" %in% phases) {
   # TfGM feeds + GMAL 2014-2026 archive
   run_safe("tfgm", "all_feeds", "https://odata.tfgm.com/opendata/downloads/", uk_tfgm_download())
   run_safe("tfgm", "gmal_archive", "https://data.gov.uk/api/action/package_show?id=gm-accessibility-levels", uk_tfgm_gmal_archive(throttle_sec = 0.4))
+
+  # TfWM (West Midlands) credential-authenticated GTFS & GTFS-RT feeds
+  if (nzchar(Sys.getenv("TFWM_APP_ID")) && nzchar(Sys.getenv("TFWM_APP_KEY"))) {
+    run_safe("tfwm", "gtfs", "http://api.tfwm.org.uk/gtfs/tfwm_gtfs.zip", uk_tfwm_download("gtfs"))
+    run_safe("tfwm", "trip_updates", "http://api.tfwm.org.uk/gtfs/trip_updates", uk_tfwm_download("trip_updates"))
+  } else {
+    message("[SKIP] tfwm: set TFWM_APP_ID and TFWM_APP_KEY in .Renviron to archive West Midlands feeds.")
+  }
 }
 
 # ==============================================================================

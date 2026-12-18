@@ -208,7 +208,7 @@ if ("B" %in% phases) {
     out
   })
 
-  message("\n--- PHASE B5: Current National Reference, BODS, Rail/Coach GTFS, TfGM ---")
+  message("\n--- PHASE B5: Current National Reference, BODS, Rail/Coach GTFS, TfGM & TfWM ---")
   run_safe("naptan", "all_csv", "https://naptan.api.dft.gov.uk/v1/access-nodes?dataFormat=csv", uk_naptan_download(format = "csv"))
   run_safe("naptan", "all_xml", "https://naptan.api.dft.gov.uk/v1/access-nodes?dataFormat=xml", uk_naptan_download(format = "xml"))
   run_safe("nptg", "xml", "https://naptan.api.dft.gov.uk/v1/nptg", uk_nptg_download("xml"))
@@ -262,6 +262,14 @@ if ("B" %in% phases) {
   # TfGM feeds + GMAL 2014-2026 archive
   run_safe("tfgm", "all_feeds", "https://odata.tfgm.com/opendata/downloads/", uk_tfgm_download())
   run_safe("tfgm", "gmal_archive", "https://data.gov.uk/api/action/package_show?id=gm-accessibility-levels", uk_tfgm_gmal_archive(throttle_sec = 0.4))
+
+  # TfWM (West Midlands) credential-authenticated GTFS & GTFS-RT feeds
+  if (nzchar(Sys.getenv("TFWM_APP_ID")) && nzchar(Sys.getenv("TFWM_APP_KEY"))) {
+    run_safe("tfwm", "gtfs", "http://api.tfwm.org.uk/gtfs/tfwm_gtfs.zip", uk_tfwm_download("gtfs"))
+    run_safe("tfwm", "trip_updates", "http://api.tfwm.org.uk/gtfs/trip_updates", uk_tfwm_download("trip_updates"))
+  } else {
+    message("[SKIP] tfwm: set TFWM_APP_ID and TFWM_APP_KEY in .Renviron to archive West Midlands feeds.")
+  }
 }
 
 # ==============================================================================

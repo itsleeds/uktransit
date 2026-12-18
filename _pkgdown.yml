@@ -84,13 +84,14 @@ reference:
       - uk_zenodo_download
       - uk_datalibrary_bods_download
 
-  - title: Authenticated Feeds (TNDS & National Rail)
-    desc: Traveline National Dataset (TNDS) FTP and National Rail Data Portal (NRDP) timetable and fare feeds.
+  - title: Authenticated Feeds (TNDS, National Rail & TfWM)
+    desc: Traveline National Dataset (TNDS) FTP, National Rail Data Portal (NRDP) timetable and fare feeds, and Transport for West Midlands (TfWM) GTFS portal.
     contents:
       - uk_tnds_list
       - uk_tnds_download
       - uk_rail_authenticate
       - uk_rail_download
+      - uk_tfwm_download
 
   - title: Binary GTFS-Parquet & DuckDB Utilities
     desc: Lossless, ZSTD-compressed GTFS-to-Parquet conversion and DuckDB CLI integration.
